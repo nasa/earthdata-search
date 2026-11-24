@@ -1,4 +1,5 @@
 import {
+  buildGranuleSearchParams,
   createDataLinks,
   createEcho10MetadataUrls,
   isDataLink,
@@ -172,5 +173,23 @@ describe('#prepareGranuleParams', () => {
         }
       }))
     })
+  })
+})
+
+describe('#buildGranuleSearchParams', () => {
+  test('sends projects to CMR as the project parameter', () => {
+    const preparedParams = prepareGranuleParams({}, {
+      projects: ['ABoVE', 'BioSCape'],
+      collectionId: 'C100000-EDSC',
+      granuleTemporal: {},
+      overrideTemporal: {}
+    })
+
+    const params = buildGranuleSearchParams(preparedParams)
+
+    expect(params).toEqual(expect.objectContaining({
+      echoCollectionId: 'C100000-EDSC',
+      project: ['ABoVE', 'BioSCape']
+    }))
   })
 })

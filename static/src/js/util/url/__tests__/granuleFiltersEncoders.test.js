@@ -33,7 +33,8 @@ describe('url#decodeGranuleFilters', () => {
         recurringDayStart: '',
         isRecurring: false
       },
-      readableGranuleName: ['first#id', 'anotherId']
+      readableGranuleName: ['first#id', 'anotherId'],
+      projects: ['ABoVE', 'BioSCape']
     }
 
     expect(decodeGranuleFilters({
@@ -55,7 +56,8 @@ describe('url#decodeGranuleFilters', () => {
         max: 45
       },
       ecd: '2015-06-09T00:00.000Z,2016-05-09T00:00.000Z',
-      id: 'first%23id!anotherId'
+      id: 'first%23id!anotherId',
+      pj: 'ABoVE!BioSCape'
     })).toEqual(expectedResult)
   })
 })
@@ -87,7 +89,8 @@ describe('url#encodeGranuleFilters', () => {
         endDate: '2016-05-09T00:00.000Z',
         startDate: '2015-06-09T00:00.000Z'
       },
-      readableGranuleName: ['first#id', 'anotherId']
+      readableGranuleName: ['first#id', 'anotherId'],
+      projects: ['ABoVE', 'BioSCape']
     }
 
     expect(encodeGranuleFilters(props)).toEqual({
@@ -109,7 +112,12 @@ describe('url#encodeGranuleFilters', () => {
         max: 45
       },
       ecd: '2015-06-09T00:00.000Z,2016-05-09T00:00.000Z',
-      id: 'first%23id!anotherId'
+      id: 'first%23id!anotherId',
+      pj: 'ABoVE!BioSCape'
     })
+  })
+
+  test('does not encode an empty projects list', () => {
+    expect(encodeGranuleFilters({ projects: [] })).toEqual({})
   })
 })

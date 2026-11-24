@@ -20,6 +20,12 @@ export const collectionMetadataPropType = PropTypes.shape({
   nativeDataFormats: PropTypes.arrayOf(
     PropTypes.string
   ),
+  projects: PropTypes.arrayOf(
+    PropTypes.shape({
+      longName: PropTypes.string,
+      shortName: PropTypes.string
+    })
+  ),
   relatedUrls: PropTypes.arrayOf(
     PropTypes.shape({})
   ),
