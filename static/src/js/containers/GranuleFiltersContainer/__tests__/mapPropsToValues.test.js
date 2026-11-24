@@ -6,6 +6,7 @@ describe('mapPropsToValues', () => {
     test('should return the expected values', () => {
       const expected = {
         browseOnly: false,
+        projects: [],
         cloudCover: {
           max: '',
           min: ''
@@ -54,6 +55,7 @@ describe('mapPropsToValues', () => {
               collectionId: {
                 granules: {
                   browseOnly: true,
+                  projects: ['ABoVE', 'BioSCape'],
                   cloudCover: {
                     max: '100',
                     min: '0'
@@ -91,6 +93,7 @@ describe('mapPropsToValues', () => {
 
       const expected = {
         browseOnly: true,
+        projects: ['ABoVE', 'BioSCape'],
         cloudCover: {
           max: '100',
           min: '0'

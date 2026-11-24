@@ -46,6 +46,7 @@ describe('GranuleRequest#permittedCmrKeys', () => {
       'page_size',
       'point',
       'polygon',
+      'project',
       'readable_granule_name',
       'sort_key',
       'temporal',
@@ -66,6 +67,7 @@ describe('GranuleRequest#nonIndexedKeys', () => {
       'line',
       'point',
       'polygon',
+      'project',
       'readable_granule_name',
       'sort_key'
     ])

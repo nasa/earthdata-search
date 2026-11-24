@@ -45,6 +45,7 @@ export const granuleRequestNonIndexedCmrKeys = [
   'line',
   'point',
   'polygon',
+  'project',
   'readable_granule_name',
   'sort_key'
 ]

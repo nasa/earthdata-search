@@ -637,6 +637,190 @@ describe('GranuleFiltersForm component', () => {
       })
     })
 
+    describe('Projects section', () => {
+      // Builds zustand state for a collection that lists the given projects
+      const collectionWithProjects = (projects) => ({
+        collection: {
+          collectionId: 'collectionId',
+          collectionMetadata: {
+            collectionId: {
+              id: 'collectionId',
+              projects
+            }
+          }
+        }
+      })
+
+      const twoProjects = collectionWithProjects([{
+        shortName: 'ABoVE',
+        longName: 'Arctic-Boreal Vulnerability Experiment'
+      }, {
+        shortName: 'BioSCape'
+      }, {
+        // Duplicate entries should only be shown once
+        shortName: 'BioSCape'
+      }])
+
+      test('does not display when the collection has no projects', () => {
+        setup()
+
+        expect(screen.queryByText('Projects')).not.toBeInTheDocument()
+      })
+
+      test('does not display when the collection has a single project', () => {
+        setup({
+          overrideZustandState: collectionWithProjects([{ shortName: 'ABoVE' }])
+        })
+
+        expect(screen.queryByText('Projects')).not.toBeInTheDocument()
+      })
+
+      test('does not display for OpenSearch collections', () => {
+        setup({
+          overrideZustandState: {
+            collection: {
+              collectionMetadata: {
+                collectionId: {
+                  isOpenSearch: true,
+                  projects: [{ shortName: 'ABoVE' }, { shortName: 'BioSCape' }]
+                }
+              }
+            }
+          }
+        })
+
+        expect(screen.queryByText('Projects')).not.toBeInTheDocument()
+      })
+
+      test('displays a checkbox for each project', () => {
+        setup({
+          overrideZustandState: twoProjects
+        })
+
+        expect(screen.getByText('Projects')).toBeInTheDocument()
+        expect(screen.getAllByRole('checkbox', { name: /ABoVE|BioSCape/ })).toHaveLength(2)
+        expect(screen.getByRole('checkbox', { name: 'ABoVE (Arctic-Boreal Vulnerability Experiment)' }).checked).toBe(false)
+        expect(screen.getByRole('checkbox', { name: 'BioSCape' }).checked).toBe(false)
+      })
+
+      test('sorts the projects', () => {
+        setup({
+          overrideZustandState: collectionWithProjects([
+            { shortName: 'ABoVE' },
+            { shortName: '2010_AN' },
+            { shortName: '2009_AN' }
+          ])
+        })
+
+        expect(screen.getAllByRole('checkbox', { name: /AN|ABoVE/ }).map(({ value }) => value))
+          .toEqual(['2009_AN', '2010_AN', 'ABoVE'])
+      })
+
+      describe('when the collection has many projects', () => {
+        const manyShortNames = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8']
+        const manyProjects = collectionWithProjects(
+          manyShortNames.map((shortName) => ({ shortName }))
+        )
+
+        test('shows the first few projects and a button to show the rest', async () => {
+          const { user } = setup({
+            overrideZustandState: manyProjects
+          })
+
+          expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(5)
+
+          await user.click(screen.getByRole('button', { name: 'Show all 8 projects' }))
+
+          expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(8)
+
+          await user.click(screen.getByRole('button', { name: 'Show fewer projects' }))
+
+          expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(5)
+        })
+
+        test('keeps selected projects visible while collapsed', () => {
+          setup({
+            overrideProps: {
+              values: {
+                projects: ['P8']
+              }
+            },
+            overrideZustandState: manyProjects
+          })
+
+          expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(6)
+          expect(screen.getByRole('checkbox', { name: 'P8' }).checked).toBe(true)
+        })
+
+        test('does not collapse when only one project would be hidden', () => {
+          setup({
+            overrideZustandState: collectionWithProjects(
+              manyShortNames.slice(0, 6).map((shortName) => ({ shortName }))
+            )
+          })
+
+          expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(6)
+          expect(screen.queryByRole('button', { name: /Show all/ })).not.toBeInTheDocument()
+        })
+      })
+
+      test('displays selected projects', () => {
+        setup({
+          overrideProps: {
+            values: {
+              projects: ['BioSCape']
+            }
+          },
+          overrideZustandState: twoProjects
+        })
+
+        expect(screen.getByRole('checkbox', { name: 'ABoVE (Arctic-Boreal Vulnerability Experiment)' }).checked).toBe(false)
+        expect(screen.getByRole('checkbox', { name: 'BioSCape' }).checked).toBe(true)
+      })
+
+      test('adds a project and submits the form when a checkbox is checked', async () => {
+        const { props, user } = setup({
+          overrideProps: {
+            values: {
+              projects: ['BioSCape']
+            }
+          },
+          overrideZustandState: twoProjects
+        })
+
+        await user.click(screen.getByRole('checkbox', { name: 'ABoVE (Arctic-Boreal Vulnerability Experiment)' }))
+
+        expect(props.setFieldValue).toHaveBeenCalledTimes(1)
+        expect(props.setFieldValue).toHaveBeenCalledWith('projects', ['BioSCape', 'ABoVE'])
+
+        expect(props.handleSubmit).toHaveBeenCalledTimes(1)
+
+        expect(metricsGranuleFilter).toHaveBeenCalledTimes(1)
+        expect(metricsGranuleFilter).toHaveBeenCalledWith({
+          type: 'projects',
+          value: 'BioSCape,ABoVE'
+        })
+      })
+
+      test('removes a project and submits the form when a checkbox is unchecked', async () => {
+        const { props, user } = setup({
+          overrideProps: {
+            values: {
+              projects: ['BioSCape']
+            }
+          },
+          overrideZustandState: twoProjects
+        })
+
+        await user.click(screen.getByRole('checkbox', { name: 'BioSCape' }))
+
+        expect(props.setFieldValue).toHaveBeenCalledTimes(1)
+        expect(props.setFieldValue).toHaveBeenCalledWith('projects', [])
+
+        expect(props.handleSubmit).toHaveBeenCalledTimes(1)
+      })
+    })
+
     describe('Data Access section', () => {
       describe('Browse only toggle', () => {
         test('defaults to an empty value', () => {

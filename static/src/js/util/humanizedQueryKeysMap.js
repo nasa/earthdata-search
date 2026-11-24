@@ -27,6 +27,7 @@ export const humanizedQueryKeysMap = {
   point: 'Point',
   polygon: 'Polygon',
   processingLevelIdH: 'Processing Levels',
+  project: 'Projects',
   projectH: 'Projects',
   readableGranuleName: 'Readable Granule Name',
   scienceKeywordsH: 'Science Keywords',

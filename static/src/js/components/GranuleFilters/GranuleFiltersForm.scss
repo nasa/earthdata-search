@@ -34,6 +34,11 @@
     font-size: 0.825rem;
   }
 
+  // Line the "Show all projects" link up with the checkboxes above it
+  &__show-all-projects {
+    padding-left: 0;
+  }
+
   &__readable-granule-name-tooltip-list {
     list-style-position: inside;
     padding-left: 0.5rem;

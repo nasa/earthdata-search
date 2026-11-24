@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { Form as FormikForm } from 'formik'
 import Col from 'react-bootstrap/Col'
@@ -7,6 +7,7 @@ import OverlayTrigger from 'react-bootstrap/OverlayTrigger'
 import Row from 'react-bootstrap/Row'
 
 import { FaQuestionCircle } from 'react-icons/fa'
+import { uniqBy } from 'lodash-es'
 import moment from 'moment'
 
 import { findGridByName } from '../../util/grid'
@@ -68,6 +69,7 @@ export const GranuleFiltersForm = (props) => {
     gridCoords = '',
     onlineOnly = false,
     orbitNumber = {},
+    projects = [],
     tilingSystem = '',
     temporal = {}
   } = values
@@ -104,9 +106,40 @@ export const GranuleFiltersForm = (props) => {
   const {
     id: collectionId,
     isOpenSearch,
+    projects: collectionProjects,
     tags,
     tilingIdentificationSystems = []
   } = collectionMetadata
+
+  // Projects listed on the collection become the options for the Projects filter.
+  // Skip entries without a short name and any duplicate short names, and sort them so long
+  // lists are easy to scan (numeric sorting keeps names like `2009_AN_NASA` in year order).
+  const projectOptions = uniqBy(
+    (collectionProjects || []).filter(({ shortName }) => shortName),
+    'shortName'
+  ).sort((a, b) => a.shortName.localeCompare(b.shortName, undefined, {
+    numeric: true,
+    sensitivity: 'base'
+  }))
+
+  // With a single project every granule belongs to it, so the filter would not narrow anything
+  const showProjectsFilter = !isOpenSearch && projectOptions.length > 1
+
+  // Collapse the list again when switching to another collection
+  const [showAllProjects, setShowAllProjects] = useState(false)
+  useEffect(() => {
+    setShowAllProjects(false)
+  }, [collectionId])
+
+  // Long lists are collapsed to the first few projects, plus any that are selected, so the
+  // filters below stay within reach. A single hidden project is not worth a "Show all" button.
+  const collapsedProjectCount = 5
+  const isLongProjectList = projectOptions.length > collapsedProjectCount + 1
+  const displayedProjectOptions = (isLongProjectList && !showAllProjects)
+    ? projectOptions.filter(({ shortName }, index) => (
+      index < collapsedProjectCount || projects.includes(shortName)
+    ))
+    : projectOptions
 
   const capabilities = getValueForTag('collection_capabilities', tags)
 
@@ -245,6 +278,23 @@ export const GranuleFiltersForm = (props) => {
     handleEventMetrics(event)
   }
 
+  // Add or remove the clicked project from the selected projects and submit the form
+  const onProjectChange = (event) => {
+    const { checked, value } = event.target
+
+    const newProjects = checked
+      ? [...projects, value]
+      : projects.filter((project) => project !== value)
+
+    setFieldValue('projects', newProjects)
+    handleSubmit()
+
+    metricsGranuleFilter({
+      type: 'projects',
+      value: newProjects.join(',')
+    })
+  }
+
   return (
     <FormikForm className="granule-filters-form">
       <SidebarFiltersList>
@@ -363,6 +413,46 @@ export const GranuleFiltersForm = (props) => {
                   }
                 </Form.Group>
               </div>
+            </SidebarFiltersItem>
+          )
+        }
+        {
+          showProjectsFilter && (
+            <SidebarFiltersItem
+              heading="Projects"
+              description="Find granules collected during one or more projects."
+            >
+              <Form.Group controlId="granule-filters__projects">
+                {
+                  displayedProjectOptions.map(({ longName, shortName }, index) => (
+                    <Form.Check
+                      key={shortName}
+                      // Project names can contain spaces and slashes, so the id uses the index
+                      id={`input__project-${index}`}
+                      data-testid={`granule-filters__project-${shortName}`}
+                      name="projects"
+                      label={longName ? `${shortName} (${longName})` : shortName}
+                      value={shortName}
+                      checked={projects.includes(shortName)}
+                      onChange={onProjectChange}
+                    />
+                  ))
+                }
+              </Form.Group>
+              {
+                isLongProjectList && (
+                  <Button
+                    className="granule-filters-form__show-all-projects"
+                    type="button"
+                    bootstrapVariant="link"
+                    bootstrapSize="sm"
+                    label={showAllProjects ? 'Show fewer projects' : `Show all ${projectOptions.length} projects`}
+                    onClick={() => setShowAllProjects(!showAllProjects)}
+                  >
+                    {showAllProjects ? 'Show fewer projects' : `Show all ${projectOptions.length} projects`}
+                  </Button>
+                )
+              }
             </SidebarFiltersItem>
           )
         }
@@ -1023,6 +1113,7 @@ GranuleFiltersForm.propTypes = {
     gridCoords: PropTypes.string,
     onlineOnly: PropTypes.bool,
     orbitNumber: PropTypes.shape({}),
+    projects: PropTypes.arrayOf(PropTypes.string),
     tilingSystem: PropTypes.string,
     temporal: PropTypes.shape({
       isRecurring: PropTypes.bool,
