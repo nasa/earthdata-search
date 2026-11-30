@@ -4907,5 +4907,129 @@
         }
       }
     }
+  },
+  "26.2.6": {
+    "version": "26.2.6-5",
+    "date": "2026-11-30",
+    "commit": "6844274ac538c0a7def4ba5a25db07a9aba44a1d",
+    "bundleSizeReport": {
+      "buildDetails": "\n> earthdata-search@1.0.0 build\n> vite build\n\nvite v7.3.7 building client environment for production...\ntransforming...\n✓ 4129 modules transformed.\nrendering chunks...\ncomputing gzip size...\nstatic/dist/assets/logo-Bl7CmmEi.webp                                                      0.98 kB\nstatic/dist/assets/logo-CZz0VEVL.webp                                                      1.14 kB\nstatic/dist/assets/logo-Cycj4Zl7.webp                                                      1.33 kB\nstatic/dist/assets/logo-U_2b2F1P.webp                                                      1.37 kB\nstatic/dist/assets/logo-DrQyzv8O.webp                                                      1.54 kB\nstatic/dist/assets/logo-BtXPiD8D.webp                                                      1.81 kB\nstatic/dist/assets/logo-CBoC93bb.webp                                                      2.16 kB\nstatic/dist/assets/logo-DjzD1LMz.webp                                                      2.39 kB\nstatic/dist/assets/orange-bars-circle-D7AglAGM.webp                                        2.77 kB\nstatic/dist/assets/logo-mTUaHBfB.webp                                                      3.11 kB\nstatic/dist/assets/blue-bars-circle-BoIdEwIS.webp                                          3.67 kB\nstatic/dist/assets/logo-BRHnty9h.webp                                                      4.09 kB\nstatic/dist/assets/cryosphere-icon-DSWEvPIt.svg                                            4.11 kB │ gzip:     1.64 kB\nstatic/dist/assets/logo-DPcWY5XI.webp                                                      4.25 kB\nstatic/dist/assets/logo-BI7QOwpp.webp                                                      4.72 kB\nstatic/dist/assets/logo-CjKnSDvE.webp                                                      7.06 kB\nstatic/dist/index.html                                                                    13.47 kB │ gzip:     3.14 kB\nstatic/dist/assets/plate_carree_earth_scaled-RfqGhO39.png                                 18.14 kB\nstatic/dist/assets/tour-video-thumbnail-BxsZeqvq.webp                                     18.84 kB\nstatic/dist/assets/plate_carree_earth_scaled@2x-BIj0Wstc.png                              45.03 kB\nstatic/dist/assets/image-unavailable-CcXgOtQr.svg                                         52.20 kB │ gzip:    20.77 kB\nstatic/dist/assets/earthdata-search-og-image-Cs5RILJ1.webp                                92.82 kB\nstatic/dist/assets/MODIS-Terra-Swirling-Clouds-In-Atlantic-800x600@2x-DdSR_KXb.webp      132.70 kB\nstatic/dist/assets/MODIS-Terra-Swirling-Clouds-In-Atlantic-2560x1440@2x-CZbMhKXi.webp    224.17 kB\nstatic/dist/assets/MODIS-Terra-Swirling-Clouds-In-Atlantic-800x600@2x-DFWWupvf.webp      381.18 kB\nstatic/dist/assets/MODIS-Terra-Swirling-Clouds-In-Atlantic-2560x1440@2x-BwDp59vN.webp    464.37 kB\nstatic/dist/assets/MODIS-Terra-Swirling-Clouds-In-Atlantic-2560x1440@2x-CeYlmMCD.webp    737.44 kB\nstatic/dist/assets/MODIS-Terra-Swirling-Clouds-In-Atlantic-2560x1440@2x-tQ4uTIyn.webp  1,255.87 kB\nstatic/dist/assets/MODIS-Terra-Swirling-Clouds-In-Atlantic-2560x1440@2x-BqbXRJmQ.webp  1,516.81 kB\nstatic/dist/assets/AdminRetrieval-nNSujMnn.css                                             0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/AdminPreferencesMetrics-GkGryAtC.css                                    0.10 kB │ gzip:     0.11 kB\nstatic/dist/assets/ChunkedOrderModal-DIli9vpQ.css                                          0.11 kB │ gzip:     0.10 kB\nstatic/dist/assets/TooManyPointsModal-D8ufPyjz.css                                         0.14 kB │ gzip:     0.12 kB\nstatic/dist/assets/EDSCAlert-CEQGf6vD.css                                                  0.16 kB │ gzip:     0.13 kB\nstatic/dist/assets/AdminRetrievalsMetrics-CT7bgXZt.css                                     0.22 kB │ gzip:     0.13 kB\nstatic/dist/assets/AdminPage-D19229XC.css                                                  0.23 kB │ gzip:     0.16 kB\nstatic/dist/assets/ContactInfo-C7Pr11wu.css                                                0.28 kB │ gzip:     0.18 kB\nstatic/dist/assets/useDeleteSubscription-YPccXDF3.css                                      0.46 kB │ gzip:     0.23 kB\nstatic/dist/assets/ShapefileDropzoneContainer-Hwap7T2W.css                                 0.51 kB │ gzip:     0.25 kB\nstatic/dist/assets/GranuleFiltersContainer-CfwvM6Mp.css                                    0.59 kB │ gzip:     0.27 kB\nstatic/dist/assets/ShapefileUploadModal-CrsDSVoW.css                                       0.63 kB │ gzip:     0.31 kB\nstatic/dist/assets/Preferences-DGkx-xES.css                                                0.68 kB │ gzip:     0.24 kB\nstatic/dist/assets/Skeleton-Ct1IkIHf.css                                                   0.83 kB │ gzip:     0.33 kB\nstatic/dist/assets/TextWindowActions-DjEMinMw.css                                          0.89 kB │ gzip:     0.38 kB\nstatic/dist/assets/RelatedCollection-BaShQZdF.css                                          0.93 kB │ gzip:     0.40 kB\nstatic/dist/assets/CollectionDetailsHighlights-CHDYEfjF.css                                1.24 kB │ gzip:     0.44 kB\nstatic/dist/assets/GranuleResultsHighlights-BIY0O9bb.css                                   1.24 kB │ gzip:     0.41 kB\nstatic/dist/assets/Subscriptions-CYrzsucf.css                                              1.26 kB │ gzip:     0.40 kB\nstatic/dist/assets/EDSCModalContainer-DXPpABVb.css                                         1.72 kB │ gzip:     0.58 kB\nstatic/dist/assets/AdminProjects-CZeT2VXI.css                                              1.98 kB │ gzip:     0.46 kB\nstatic/dist/assets/AdminRetrievals-DIdJ2AD-.css                                            2.02 kB │ gzip:     0.46 kB\nstatic/dist/assets/DeprecatedParameterModal-nutVvbLm.css                                   2.12 kB │ gzip:     0.93 kB\nstatic/dist/assets/Projects-5m-RoZO0.css                                                   2.13 kB │ gzip:     0.51 kB\nstatic/dist/assets/DownloadHistory-DRegmF60.css                                            2.22 kB │ gzip:     0.53 kB\nstatic/dist/assets/EchoForm-Vzt37tVR.css                                                   3.45 kB │ gzip:     1.05 kB\nstatic/dist/assets/SearchTour-BcwJmBm-.css                                                 4.78 kB │ gzip:     1.22 kB\nstatic/dist/assets/AdminNlpFeedback-nsH9bB3d.css                                           5.93 kB │ gzip:     1.54 kB\nstatic/dist/assets/index-B-mD3OYa.css                                                      6.45 kB │ gzip:     1.22 kB\nstatic/dist/assets/OrderStatus-CoTBkUrc.css                                                8.49 kB │ gzip:     1.93 kB\nstatic/dist/assets/createSpatialDisplay-DrORdKso.css                                      10.75 kB │ gzip:     2.46 kB\nstatic/dist/assets/MapContainer-DOWxMdrB.css                                              16.98 kB │ gzip:     5.89 kB\nstatic/dist/assets/Project-Cjtzpq1v.css                                                   20.01 kB │ gzip:     4.06 kB\nstatic/dist/assets/Search-B8sYS1kk.css                                                    74.74 kB │ gzip:    11.49 kB\nstatic/dist/assets/index-CidiiRjH.css                                                    343.97 kB │ gzip:   110.45 kB\nstatic/dist/assets/logo-BHeuky8i.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-C2M9lK3U.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-BbJQ0fWs.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-CW6PQqmQ.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-CM8gX-og.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-CGJHAKVD.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-DOLER09h.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-BXFnLkSI.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-J7t-4CBp.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-CxvnVTz2.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-C9HDQHSy.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-IHV3gtAZ.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-Dedvhxzp.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo--kH-hKRS.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-CBz1b7O8.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-nOuRrv94.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-DIxV4RPX.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/logo-uABdcgsF.js                                                        0.06 kB │ gzip:     0.08 kB\nstatic/dist/assets/pluralize-49vSaAHF.js                                                   0.08 kB │ gzip:     0.09 kB\nstatic/dist/assets/accessMethodTypes-CY5JnOnd.js                                           0.13 kB │ gzip:     0.14 kB\nstatic/dist/assets/commafy-BfQYQOA4.js                                                     0.14 kB │ gzip:     0.14 kB\nstatic/dist/assets/requestDebounceDuration-B92It3cW.js                                     0.16 kB │ gzip:     0.11 kB\nstatic/dist/assets/DownloadsLayout-Cu3OExwm.js                                             0.35 kB │ gzip:     0.20 kB\nstatic/dist/assets/subscriptions-DBNYlXd1.js                                               0.41 kB │ gzip:     0.21 kB\nstatic/dist/assets/AdminLayout-DT1_D9hM.js                                                 0.56 kB │ gzip:     0.31 kB\nstatic/dist/assets/nlpFeedbackCategories-o__5uJmq.js                                       0.62 kB │ gzip:     0.29 kB\nstatic/dist/assets/EDSCAlert-BJqeN8sD.js                                                   0.63 kB │ gzip:     0.36 kB\nstatic/dist/assets/Table-qYXtadfK.js                                                       0.63 kB │ gzip:     0.39 kB\nstatic/dist/assets/DefinitionList-DGzaKHcw.js                                              0.66 kB │ gzip:     0.40 kB\nstatic/dist/assets/AdminPage-BxbyVi84.js                                                   0.68 kB │ gzip:     0.36 kB\nstatic/dist/assets/TooManyPointsModal-_tt-nvf6.js                                          0.83 kB │ gzip:     0.52 kB\nstatic/dist/assets/humanizedQueryValueFormatters-CgOfhFQ8.js                               1.00 kB │ gzip:     0.54 kB\nstatic/dist/assets/metricsDataAccess-B0dv9eSs.js                                           1.26 kB │ gzip:     0.35 kB\nstatic/dist/assets/Skeleton-xbJZCSNA.js                                                    1.31 kB │ gzip:     0.59 kB\nstatic/dist/assets/KeyboardShortcutsModal-CCjg_k0r.js                                      1.33 kB │ gzip:     0.75 kB\nstatic/dist/assets/AdminIndex-Byu6QzTP.js                                                  1.55 kB │ gzip:     0.77 kB\nstatic/dist/assets/index-CrHmWlzM.js                                                       1.64 kB │ gzip:     0.94 kB\nstatic/dist/assets/AdminProject-BDSRoCRB.js                                                1.78 kB │ gzip:     0.89 kB\nstatic/dist/assets/ShapefileUploadModal-B93VWzeV.js                                        1.92 kB │ gzip:     0.85 kB\nstatic/dist/assets/DeprecatedParameterModal-hCBDX6fe.js                                    2.05 kB │ gzip:     1.13 kB\nstatic/dist/assets/EditSubscriptionModal-BxTfiDSN.js                                       2.32 kB │ gzip:     1.16 kB\nstatic/dist/assets/EarthdataDownloadRedirect-DiuqTvdl.js                                   2.33 kB │ gzip:     0.94 kB\nstatic/dist/assets/AboutCSDAModal-JapcpCGJ.js                                              2.34 kB │ gzip:     1.03 kB\nstatic/dist/assets/ChunkedOrderModal-CRiUABjU.js                                           2.43 kB │ gzip:     1.23 kB\nstatic/dist/assets/AdminPreferencesMetrics-D-XXuqzQ.js                                     2.50 kB │ gzip:     0.88 kB\nstatic/dist/assets/styles-BMgucDJZ.js                                                      2.96 kB │ gzip:     1.15 kB\nstatic/dist/assets/useCreateRetrieval-RQurv1eF.js                                          3.40 kB │ gzip:     1.64 kB\nstatic/dist/assets/GranuleResultsHighlights-Dm3fyx-Z.js                                    3.79 kB │ gzip:     1.42 kB\nstatic/dist/assets/CollectionDetailsHighlights-DwkA-mUX.js                                 3.86 kB │ gzip:     1.03 kB\nstatic/dist/assets/DownloadHistory-Cidw-E-g.js                                             4.14 kB │ gzip:     1.74 kB\nstatic/dist/assets/EDSCModalContainer-BBR5LZ2-.js                                          4.27 kB │ gzip:     1.46 kB\nstatic/dist/assets/AdminProjects-CrwC_YgY.js                                               4.44 kB │ gzip:     1.62 kB\nstatic/dist/assets/Projects-DzVoSogd.js                                                    4.50 kB │ gzip:     1.76 kB\nstatic/dist/assets/AdminRetrieval-Dg5kdIp8.js                                              4.60 kB │ gzip:     1.84 kB\nstatic/dist/assets/AdminRetrievals-CDGcgYNa.js                                             4.69 kB │ gzip:     1.68 kB\nstatic/dist/assets/AboutCwicModal-Bx_x9Jgm.js                                              4.78 kB │ gzip:     1.95 kB\nstatic/dist/assets/ContactInfo-CoHL0aot.js                                                 4.81 kB │ gzip:     1.58 kB\nstatic/dist/assets/AdminRetrievalsMetrics-BMkewMqH.js                                      4.87 kB │ gzip:     1.66 kB\nstatic/dist/assets/Subscriptions-DhbQCyl2.js                                               4.88 kB │ gzip:     1.75 kB\nstatic/dist/assets/useDeleteSubscription-4u9gCG9x.js                                       6.45 kB │ gzip:     2.49 kB\nstatic/dist/assets/RelatedCollection-BUY5BHqa.js                                          10.41 kB │ gzip:     3.98 kB\nstatic/dist/assets/Modal-DGnVaETF.js                                                      10.64 kB │ gzip:     4.04 kB\nstatic/dist/assets/AdminNlpFeedback-Cg-p7xEY.js                                           11.74 kB │ gzip:     3.61 kB\nstatic/dist/assets/GranuleFiltersContainer-B73LwxYr.js                                    21.96 kB │ gzip:     5.96 kB\nstatic/dist/assets/index-CEGKlapH.js                                                      35.34 kB │ gzip:    12.82 kB\nstatic/dist/assets/ShapefileDropzoneContainer-CrqYFw68.js                                 42.78 kB │ gzip:    13.83 kB\nstatic/dist/assets/createSpatialDisplay-oFPDN0QP.js                                       60.69 kB │ gzip:    16.93 kB\nstatic/dist/assets/moment-BygCijmZ.js                                                     62.82 kB │ gzip:    20.28 kB\nstatic/dist/assets/OrderStatus-Cis_ajMV.js                                                63.38 kB │ gzip:    17.63 kB\nstatic/dist/assets/lodash-C7lSiK1u.js                                                     91.33 kB │ gzip:    31.65 kB\nstatic/dist/assets/react-l0xftSa1.js                                                     103.04 kB │ gzip:    34.89 kB\nstatic/dist/assets/EchoForm-CLmaHZ7E.js                                                  108.59 kB │ gzip:    33.70 kB\nstatic/dist/assets/SearchTour-3Ib24Apg.js                                                116.12 kB │ gzip:    34.66 kB\nstatic/dist/assets/ai-BKMeaygR.js                                                        181.73 kB │ gzip:    53.82 kB\nstatic/dist/assets/apollo-OtDZqoB1.js                                                    197.21 kB │ gzip:    58.10 kB\nstatic/dist/assets/Project-D8fxFDLW.js                                                   232.17 kB │ gzip:    83.95 kB\nstatic/dist/assets/Preferences-BL2XvZSv.js                                               260.80 kB │ gzip:    84.36 kB\nstatic/dist/assets/edscUtils-DKCcFgRh.js                                                 277.35 kB │ gzip:    90.50 kB\nstatic/dist/assets/mapUtils-PAJSQL6E.js                                                  456.64 kB │ gzip:   138.99 kB\nstatic/dist/assets/Search-DhbXqNiA.js                                                    505.39 kB │ gzip:   147.14 kB\nstatic/dist/assets/index-CxgxlgqX.js                                                     778.98 kB │ gzip:   251.17 kB\nstatic/dist/assets/MapContainer-DB-6c4qL.js                                            7,457.27 kB │ gzip: 1,415.93 kB\n✓ built in 28.13s\n",
+      "buildTime": 28.13,
+      "numFiles": 146,
+      "totalSize": 16703.38,
+      "indexJsSize": 815.96,
+      "indexJsGzipSize": 264.93,
+      "indexCssSize": 350.42,
+      "indexCssGzipSize": 111.67
+    },
+    "clocReport": {
+      "header": {
+        "cloc_url": "github.com/AlDanial/cloc",
+        "cloc_version": "2.06",
+        "elapsed_seconds": 9.26988315582275,
+        "n_files": 1615,
+        "n_lines": 212198,
+        "files_per_second": 174.220103193594,
+        "lines_per_second": 22891.1191687147,
+        "report_file": "clocReport.json"
+      },
+      "JSX": {
+        "nFiles": 385,
+        "blank": 9014,
+        "comment": 1975,
+        "code": 60090
+      },
+      "JavaScript": {
+        "nFiles": 610,
+        "blank": 8841,
+        "comment": 3484,
+        "code": 58434
+      },
+      "TypeScript": {
+        "nFiles": 377,
+        "blank": 6875,
+        "comment": 4248,
+        "code": 44726
+      },
+      "SCSS": {
+        "nFiles": 213,
+        "blank": 1947,
+        "comment": 105,
+        "code": 10916
+      },
+      "GraphQL": {
+        "nFiles": 8,
+        "blank": 212,
+        "comment": 1,
+        "code": 583
+      },
+      "JSON": {
+        "nFiles": 4,
+        "blank": 0,
+        "comment": 0,
+        "code": 170
+      },
+      "Python": {
+        "nFiles": 1,
+        "blank": 25,
+        "comment": 29,
+        "code": 75
+      },
+      "Jupyter Notebook": {
+        "nFiles": 1,
+        "blank": 0,
+        "comment": 331,
+        "code": 56
+      },
+      "SVG": {
+        "nFiles": 14,
+        "blank": 0,
+        "comment": 1,
+        "code": 49
+      },
+      "Text": {
+        "nFiles": 2,
+        "blank": 0,
+        "comment": 0,
+        "code": 11
+      },
+      "SUM": {
+        "blank": 26914,
+        "comment": 10174,
+        "code": 175110,
+        "nFiles": 1615
+      }
+    },
+    "testCoverageReport": 95.96,
+    "performanceReport": {
+      "uat": {
+        "desktop": {
+          "accessibilityScore": 92,
+          "bestPracticesScore": 96,
+          "cls": "No value",
+          "date": "2026-11-30",
+          "fcp": 474.23,
+          "inp": "No value",
+          "lcp": 2378.12,
+          "performanceScore": 74,
+          "seoScore": 85,
+          "strategy": "desktop",
+          "ttfb": 2
+        },
+        "mobile": {
+          "accessibilityScore": 88,
+          "bestPracticesScore": 96,
+          "cls": 0.01,
+          "date": "2026-11-30",
+          "fcp": 1823.95,
+          "inp": "No value",
+          "lcp": 10868.85,
+          "performanceScore": 47,
+          "seoScore": 85,
+          "strategy": "mobile",
+          "ttfb": 1
+        }
+      }
+    }
   }
 }
