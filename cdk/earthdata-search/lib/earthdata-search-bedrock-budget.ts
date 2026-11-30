@@ -175,10 +175,13 @@ export class BedrockBudget extends Construct {
             threshold: budgetShutOffPercent,
             thresholdType: 'PERCENTAGE'
           },
-          subscribers: [{
-            address: budgetTopic.topicArn,
-            subscriptionType: 'SNS'
-          }]
+          subscribers: [
+            ...notificationTopicSubscribers,
+            {
+              address: budgetTopic.topicArn,
+              subscriptionType: 'SNS'
+            }
+          ]
         }
       ]
     })
