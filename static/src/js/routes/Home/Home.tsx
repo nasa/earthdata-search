@@ -486,7 +486,7 @@ export const Home: React.FC = () => {
                               ...tooltipProps,
                               className: 'tooltip--wide',
                               children: isNlpTemporarilyDisabled
-                                ? 'Enhanced search is temporarily unavailable. Please try again later.'
+                                ? 'Enhanced search is temporarily unavailable. Please try again using Standard search.'
                                 : 'Describe what you are looking for to start your search'
                             })
                           }
