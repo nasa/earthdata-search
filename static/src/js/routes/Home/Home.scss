@@ -82,7 +82,7 @@
     width: 100%;
     padding-bottom: 0;
   }
-  
+
   &__hero-status-region .nlp-search-chat,
   &__hero-status-region .nlp-search-chat__panel {
     width: 100%;
@@ -120,7 +120,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(utils.$color__carbon-black, 0.4);
+      background: linear-gradient(to bottom, rgba(utils.$color__carbon-black, 0.4), rgba(utils.$color__carbon-black, 0.6));;
       mix-blend-mode: multiply;
     }
   }
@@ -318,8 +318,7 @@
 
   &__nlp-disclaimer {
     margin-top: -0.5rem;
-    font-size:0.875rem;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6)
+    font-size: 0.9rem;
   }
 }
 
