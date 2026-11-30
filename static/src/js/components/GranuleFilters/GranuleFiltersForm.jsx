@@ -418,10 +418,7 @@ export const GranuleFiltersForm = (props) => {
         }
         {
           showProjectsFilter && (
-            <SidebarFiltersItem
-              heading="Projects"
-              description="Find granules collected during one or more projects."
-            >
+            <SidebarFiltersItem heading="Projects">
               <Form.Group controlId="granule-filters__projects">
                 {
                   displayedProjectOptions.map(({ longName, shortName }, index) => (
