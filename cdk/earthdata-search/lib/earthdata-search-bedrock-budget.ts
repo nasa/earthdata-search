@@ -30,6 +30,9 @@ export interface BedrockBudgetProps {
  * - 99% of actual spend: publishes to the disable SNS topic, which triggers a lambda
  *   that sets an SSM parameter indicating the NLP search feature should be disabled
  * - When the budget resets at the start of each month, a scheduled lambda re-enables NLP search
+ * - Whenever the lambda disables or re-enables NLP search it publishes to the notification SNS topic.
+ *   AWS Budgets only allows one SNS subscriber per notification, and does not allow duplicate
+ *   notifications for the same threshold, so the lambda is responsible for the shut off email
  *
  * Email subscriptions to the notification topic are intentionally not managed by CDK.
  * They are added/removed manually in the SNS console so they can be changed without a deployment.
@@ -105,6 +108,10 @@ export class BedrockBudget extends Construct {
     // when triggered by the monthly schedule
     const { lambdaFunction: setNlpSearchStatusLambda } = new application.NodeJsFunction(bedrockBudgetNestedStack, 'SetNlpSearchStatusLambda', {
       ...defaultLambdaConfig,
+      environment: {
+        ...defaultLambdaConfig.environment,
+        BEDROCK_BUDGET_NOTIFICATION_TOPIC_ARN: this.notificationTopic.topicArn
+      },
       description: 'Disables NLP search when the Bedrock budget is reached, and re-enables it when the budget resets',
       entry: '../../serverless/src/setNlpSearchStatus/handler.js',
       functionName: 'setNlpSearchStatus',
@@ -126,8 +133,9 @@ export class BedrockBudget extends Construct {
     })
 
     // The parameter name is provided to all lambdas via NLP_SEARCH_DISABLED_PARAMETER_NAME in the
-    // default environment. Permission to read/write the parameter is granted to the shared
-    // application role in the earthdata-search-infrastructure stack
+    // default environment. Permission to read/write the parameter, and to publish to the
+    // notification topic, is granted to the shared application role in the
+    // earthdata-search-infrastructure stack
 
     budgetTopic.addSubscription(new snsSubscriptions.LambdaSubscription(setNlpSearchStatusLambda))
 
@@ -167,15 +175,7 @@ export class BedrockBudget extends Construct {
           },
           subscribers: notificationTopicSubscribers
         },
-        {
-          notification: {
-            comparisonOperator: 'GREATER_THAN',
-            notificationType: 'ACTUAL',
-            threshold: budgetShutOffPercent,
-            thresholdType: 'PERCENTAGE'
-          },
-          subscribers: notificationTopicSubscribers
-        },
+        // The setNlpSearchStatus lambda sends the email notification for this threshold
         {
           notification: {
             comparisonOperator: 'GREATER_THAN',

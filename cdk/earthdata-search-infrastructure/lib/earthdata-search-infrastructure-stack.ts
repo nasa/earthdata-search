@@ -173,6 +173,21 @@ export class EarthdataSearchInfrastructureStack extends cdk.Stack {
                   this.account,
                   `:parameter/earthdata-search/${STAGE_NAME}/nlp-search-disabled`
                 ].join('')
+              },
+              {
+                // Allows the setNlpSearchStatus lambda to send an email notification when NLP search
+                // is disabled or re-enabled by the Bedrock budget
+                Effect: 'Allow',
+                Action: [
+                  'sns:Publish'
+                ],
+                Resource: [
+                  'arn:aws:sns:',
+                  this.region,
+                  ':',
+                  this.account,
+                  `:earthdata-search-${STAGE_NAME}-bedrock-budget-notifications`
+                ].join('')
               }
             ]
           }
