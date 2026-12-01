@@ -142,7 +142,6 @@ export class BedrockBudget extends Construct {
           amount: budgetLimit,
           unit: 'USD'
         },
-        budgetName: `earthdata-search-${stageName}-bedrock`,
         budgetType: 'COST',
         costFilters: {
           Service: ['Amazon Bedrock']
