@@ -7,6 +7,11 @@ import * as getClientId from '../../../../../../sharedUtils/getClientId'
 // @ts-expect-error This file does not have types
 import * as getEarthdataConfig from '../../../../../../sharedUtils/config'
 import logEvent from '../../../util/metrics/experiments/logEvent'
+import { metricsCollectionSearch } from '../../../util/metrics/metricsCollectionSearch'
+
+vi.mock('../../../util/metrics/metricsCollectionSearch', () => ({
+  metricsCollectionSearch: vi.fn()
+}))
 
 vi.mock('../../../util/metrics/experiments/logEvent', () => ({
   default: vi.fn()
@@ -89,6 +94,31 @@ describe('createCollectionsSlice', () => {
 
       expect(updatedFacets.facets.updateFacets).toHaveBeenCalledTimes(1)
       expect(updatedFacets.facets.updateFacets).toHaveBeenCalledWith([])
+
+      expect(metricsCollectionSearch).toHaveBeenCalledTimes(1)
+      expect(metricsCollectionSearch).toHaveBeenCalledWith({
+        changedParams: 'includeFacets, includeGranuleCounts, includeHasGranules, includeTags, options, pageSize, sortKey, consortium, hasGranulesOrCwic, pageNum, serviceType, tagKey',
+        initialQuery: true,
+        query: {
+          consortium: [],
+          hasGranulesOrCwic: true,
+          includeFacets: 'v2',
+          includeGranuleCounts: true,
+          includeHasGranules: true,
+          includeTags: 'edsc.*,opensearch.granule.osdd',
+          options: {},
+          pageNum: 1,
+          pageSize: 20,
+          serviceType: [],
+          sortKey: [
+            'has_granules_or_cwic',
+            '-score',
+            '-create-data-date'
+          ],
+          tagKey: []
+        },
+        searchMode: 'nlp'
+      })
 
       expect(logEvent).toHaveBeenCalledTimes(1)
       expect(logEvent).toHaveBeenCalledWith({

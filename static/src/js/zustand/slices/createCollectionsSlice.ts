@@ -9,6 +9,8 @@ import CollectionRequest from '../../util/request/collectionRequest'
 // @ts-expect-error There are no types for this file
 import { buildCollectionSearchParams, prepareCollectionParams } from '../../util/collections'
 import logEvent from '../../util/metrics/experiments/logEvent'
+import { metricsCollectionSearch } from '../../util/metrics/metricsCollectionSearch'
+import { getNlpSearchMode } from '../selectors/growthbook'
 
 const initialState = {
   count: 0,
@@ -86,6 +88,17 @@ const createCollectionsSlice: ImmerStateCreator<CollectionsSlice> = (set, get) =
 
         // Update the oldQuery
         oldQuery = query
+
+        // Log the collection search event to GA
+        metricsCollectionSearch({
+          initialQuery: firstRequest,
+          query: Object.fromEntries(
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            Object.entries(query).filter(([_, value]) => value !== undefined)
+          ),
+          changedParams: Object.keys(queryDiff).join(', '),
+          searchMode: getNlpSearchMode(zustandState)
+        })
 
         // Log the query difference for analytics. If it is the first request, it will
         // be marked as 'initial_query', otherwise 'query_changed'
