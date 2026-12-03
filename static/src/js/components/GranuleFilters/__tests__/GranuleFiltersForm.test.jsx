@@ -794,6 +794,7 @@ describe('GranuleFiltersForm component', () => {
         expect(props.setFieldValue).toHaveBeenCalledWith('projects', ['BioSCape', 'ABoVE'])
 
         expect(props.handleSubmit).toHaveBeenCalledTimes(1)
+        expect(props.handleSubmit).toHaveBeenCalledWith()
 
         expect(metricsGranuleFilter).toHaveBeenCalledTimes(1)
         expect(metricsGranuleFilter).toHaveBeenCalledWith({
@@ -818,6 +819,7 @@ describe('GranuleFiltersForm component', () => {
         expect(props.setFieldValue).toHaveBeenCalledWith('projects', [])
 
         expect(props.handleSubmit).toHaveBeenCalledTimes(1)
+        expect(props.handleSubmit).toHaveBeenCalledWith()
       })
     })
 
