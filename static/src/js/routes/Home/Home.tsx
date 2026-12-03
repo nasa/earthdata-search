@@ -474,6 +474,29 @@ export const Home: React.FC = () => {
                           className="btn-check"
                           type="radio"
                           name="home-search-mode"
+                          id="home-search-mode-traditional"
+                          value={traditionalSearchMode}
+                          checked={searchMode === traditionalSearchMode}
+                          onChange={onSearchModeChange}
+                        />
+                        <OverlayTrigger
+                          placement="top"
+                          overlay={
+                            (tooltipProps) => renderTooltip({
+                              ...tooltipProps,
+                              className: 'tooltip--wide',
+                              children: 'Use keywords and filter by time and spatial area to search NASA\'s Earth science data'
+                            })
+                          }
+                        >
+                          <label className="home__search-mode-toggle-label" htmlFor="home-search-mode-traditional">
+                            Standard
+                          </label>
+                        </OverlayTrigger>
+                        <input
+                          className="btn-check"
+                          type="radio"
+                          name="home-search-mode"
                           id="home-search-mode-nlp"
                           value={nlpSearchMode}
                           checked={searchMode === nlpSearchMode}
@@ -496,29 +519,6 @@ export const Home: React.FC = () => {
                             <Badge className="home__beta-badge">
                               BETA
                             </Badge>
-                          </label>
-                        </OverlayTrigger>
-                        <input
-                          className="btn-check"
-                          type="radio"
-                          name="home-search-mode"
-                          id="home-search-mode-traditional"
-                          value={traditionalSearchMode}
-                          checked={searchMode === traditionalSearchMode}
-                          onChange={onSearchModeChange}
-                        />
-                        <OverlayTrigger
-                          placement="top"
-                          overlay={
-                            (tooltipProps) => renderTooltip({
-                              ...tooltipProps,
-                              className: 'tooltip--wide',
-                              children: 'Use keywords and filter by time and spatial area to search NASA\'s Earth science data'
-                            })
-                          }
-                        >
-                          <label className="home__search-mode-toggle-label" htmlFor="home-search-mode-traditional">
-                            Standard
                           </label>
                         </OverlayTrigger>
                       </fieldset>
