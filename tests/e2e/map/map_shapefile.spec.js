@@ -773,6 +773,9 @@ test.describe('Map: Shapefile interactions', () => {
         // was fulfilled correctly with the succesfull paramCheck
         await expect(page.getByText('Showing 2 of 2 matching collections')).toBeVisible()
 
+        // This test has been flaky, adding a short wait to improve stability
+        await page.waitForTimeout(500)
+
         // Draws the spatial on the map
         await expect(page).toHaveScreenshot('arctic.png', {
           clip: screenshotClip
@@ -830,12 +833,15 @@ test.describe('Map: Shapefile interactions', () => {
         await expect(page.getByTestId('spatial-display_shapefile-name')).toHaveText('test.geojson')
         await expect(page.getByTestId('filter-stack-item__hint')).toHaveText('1 shape selected')
 
+        // Waiting for the URL to include the correct zoom level ensures the map has moved to the shapefile
+        await page.waitForURL(/zoom=3/, { timeout: 3000 })
+
         // Checking that the right number of results are loaded ensures that the route
         // was fulfilled correctly with the succesfull paramCheck
         await expect(page.getByText('Showing 2 of 2 matching collections')).toBeVisible()
 
-        // Waiting for the URL to include the correct zoom level ensures the map has moved to the shapefile
-        await page.waitForURL(/zoom=3/, { timeout: 3000 })
+        // This test has been flaky, adding a short wait to improve stability
+        await page.waitForTimeout(500)
 
         // Draws the spatial on the map
         await expect(page).toHaveScreenshot('antarctic.png', {
