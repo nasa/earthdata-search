@@ -418,7 +418,7 @@ export const GranuleFiltersForm = (props) => {
         }
         {
           showProjectsFilter && (
-            <SidebarFiltersItem heading="Projects">
+            <SidebarFiltersItem heading="Projects/Campaigns">
               <Form.Group controlId="granule-filters__projects">
                 {
                   displayedProjectOptions.map(({ longName, shortName }, index) => (
@@ -443,10 +443,10 @@ export const GranuleFiltersForm = (props) => {
                     type="button"
                     bootstrapVariant="link"
                     bootstrapSize="sm"
-                    label={showAllProjects ? 'Show fewer projects' : `Show all ${projectOptions.length} projects`}
+                    label={showAllProjects ? 'Show fewer' : `Show all ${projectOptions.length}`}
                     onClick={() => setShowAllProjects(!showAllProjects)}
                   >
-                    {showAllProjects ? 'Show fewer projects' : `Show all ${projectOptions.length} projects`}
+                    {showAllProjects ? 'Show fewer' : `Show all ${projectOptions.length}`}
                   </Button>
                 )
               }
