@@ -664,7 +664,7 @@ describe('GranuleFiltersForm component', () => {
       test('does not display when the collection has no projects', () => {
         setup()
 
-        expect(screen.queryByText('Projects')).not.toBeInTheDocument()
+        expect(screen.queryByText('Projects/Campaigns')).not.toBeInTheDocument()
       })
 
       test('does not display when the collection has a single project', () => {
@@ -672,7 +672,7 @@ describe('GranuleFiltersForm component', () => {
           overrideZustandState: collectionWithProjects([{ shortName: 'ABoVE' }])
         })
 
-        expect(screen.queryByText('Projects')).not.toBeInTheDocument()
+        expect(screen.queryByText('Projects/Campaigns')).not.toBeInTheDocument()
       })
 
       test('does not display for OpenSearch collections', () => {
@@ -689,7 +689,7 @@ describe('GranuleFiltersForm component', () => {
           }
         })
 
-        expect(screen.queryByText('Projects')).not.toBeInTheDocument()
+        expect(screen.queryByText('Projects/Campaigns')).not.toBeInTheDocument()
       })
 
       test('displays a checkbox for each project', () => {
@@ -697,7 +697,7 @@ describe('GranuleFiltersForm component', () => {
           overrideZustandState: twoProjects
         })
 
-        expect(screen.getByText('Projects')).toBeInTheDocument()
+        expect(screen.getByText('Projects/Campaigns')).toBeInTheDocument()
         expect(screen.getAllByRole('checkbox', { name: /ABoVE|BioSCape/ })).toHaveLength(2)
         expect(screen.getByRole('checkbox', { name: 'ABoVE (Arctic-Boreal Vulnerability Experiment)' }).checked).toBe(false)
         expect(screen.getByRole('checkbox', { name: 'BioSCape' }).checked).toBe(false)
