@@ -4,7 +4,6 @@ import {
   urlPathsWithoutUrlParams
 // @ts-expect-error This file doesn't have types
 } from './url'
-import { preserveAnalyticsParams } from './preserveAnalyticsParams'
 
 import routerHelper, { type Router } from '../../router/router'
 import useEdscStore from '../../zustand/useEdscStore'
@@ -82,11 +81,7 @@ export const changeUrl = async (options: string | Record<string, unknown>) => {
         })
       )
 
-      let finalSearch = stripParameters ? '' : newSearch
-
-      if (!stripParameters) {
-        finalSearch = preserveAnalyticsParams(oldSearch, newSearch)
-      }
+      const finalSearch = stripParameters ? '' : newSearch
 
       let newOptions = options
       if (stripParameters) {
@@ -109,20 +104,18 @@ export const changeUrl = async (options: string | Record<string, unknown>) => {
       } = options as { pathname?: string, search?: string }
       newPathname = pathname
 
-      const finalSearch = preserveAnalyticsParams(oldSearch, search)
-
-      const newOptions = finalSearch === search
+      const newOptions = typeof options === 'object'
         ? options
         : {
-          ...options,
-          search: normalizeSearch(finalSearch)
+          pathname: newPathname,
+          search: normalizeSearch(search)
         }
 
       await updateUrl({
         options: newOptions,
         oldLocation: location,
         newPathname,
-        newSearch: finalSearch
+        newSearch: search
       })
     }
   } catch (error) {

@@ -57,7 +57,13 @@ export type UpdateStoreParams = {
   /** Shapefile state */
   shapefile: ShapefileSlice['shapefile'],
   /** Timeline state */
-  timeline: TimelineSlice['timeline']
+  timeline: TimelineSlice['timeline'],
+  /** UTM source parameter */
+  // eslint-disable-next-line camelcase
+  utm_source?: string,
+  /** UTM medium parameter */
+  // eslint-disable-next-line camelcase
+  utm_medium?: string
 }
 
 export const updateStore = async ({
@@ -73,7 +79,11 @@ export const updateStore = async ({
   query,
   selectedRegion,
   shapefile,
-  timeline
+  timeline,
+  // eslint-disable-next-line camelcase
+  utm_source,
+  // eslint-disable-next-line camelcase
+  utm_medium
 }: UpdateStoreParams, newPathname?: string) => {
   const { location } = routerHelper.router?.state || {} as Router['state']
   const { pathname } = location
@@ -104,6 +114,12 @@ export const updateStore = async ({
 
       return ({
         ...zustandState,
+        analytics: {
+          // eslint-disable-next-line camelcase
+          utm_source,
+          // eslint-disable-next-line camelcase
+          utm_medium
+        },
         earthdataEnvironment: {
           currentEnvironment: earthdataEnvironment
         },
