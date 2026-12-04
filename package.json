@@ -275,8 +275,7 @@
       "react": "$react",
       "react-dom": "$react-dom"
     },
-    "@apollo/protobufjs": "1.2.8",
-    "cross-spawn": "^7.1.1"
+    "@apollo/protobufjs": "1.2.8"
   },
   "resolutions": {
     "@testing-library/dom": "9.3.3"
