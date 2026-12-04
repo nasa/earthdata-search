@@ -4,6 +4,7 @@ import { immer } from 'zustand/middleware/immer'
 
 import { EdscStore } from './types'
 
+import createAnalyticsSlice from './slices/createAnalyticsSlice'
 import createCollectionSlice from './slices/createCollectionSlice'
 import createCollectionsSlice from './slices/createCollectionsSlice'
 import createDataQualitySummariesSlice from './slices/createDataQualitySummariesSlice'
@@ -32,6 +33,7 @@ const useEdscStore = create<EdscStore>()(
     immer(
       devtools(
         (...args) => ({
+          ...createAnalyticsSlice(...args),
           ...createCollectionSlice(...args),
           ...createCollectionsSlice(...args),
           ...createDataQualitySummariesSlice(...args),
