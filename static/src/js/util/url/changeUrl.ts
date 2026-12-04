@@ -81,16 +81,20 @@ export const changeUrl = async (options: string | Record<string, unknown>) => {
         })
       )
 
+      const finalSearch = stripParameters ? '' : newSearch
+
       let newOptions = options
       if (stripParameters) {
         newOptions = newPathname
+      } else if (finalSearch !== newSearch) {
+        newOptions = `${newPathname}?${finalSearch}`
       }
 
       await updateUrl({
         options: newOptions,
         oldLocation: location,
         newPathname,
-        newSearch: stripParameters ? '' : newSearch
+        newSearch: finalSearch
       })
     } else {
       // Missing keys keep the current value, so only the provided piece of the url changes
@@ -100,8 +104,15 @@ export const changeUrl = async (options: string | Record<string, unknown>) => {
       } = options as { pathname?: string, search?: string }
       newPathname = pathname
 
+      const newOptions = typeof options === 'object'
+        ? options
+        : {
+          pathname: newPathname,
+          search: normalizeSearch(search)
+        }
+
       await updateUrl({
-        options,
+        options: newOptions,
         oldLocation: location,
         newPathname,
         newSearch: search
