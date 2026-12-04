@@ -798,6 +798,8 @@ export type ProjectSlice = {
 export type GranuleQuery = {
   /** Flag to indicate if the granule is for browsing only */
   browseOnly?: boolean
+  /** The project short names to filter granules by */
+  projects?: string[]
   /** The day/night flag */
   dayNightFlag?: 'DAY' | 'NIGHT' | 'BOTH'
   /** The excluded granule IDs */

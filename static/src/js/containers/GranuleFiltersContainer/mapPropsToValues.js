@@ -6,6 +6,7 @@ export const mapPropsToValues = () => {
 
   const {
     browseOnly = false,
+    projects = [],
     cloudCover = {},
     dayNightFlag = '',
     equatorCrossingDate = {},
@@ -52,6 +53,7 @@ export const mapPropsToValues = () => {
     dayNightFlag: dayNightFlag || '',
     browseOnly: browseOnly || false,
     onlineOnly: onlineOnly || false,
+    projects: projects || [],
     cloudCover: {
       min: cloudCoverMin || '',
       max: cloudCoverMax || ''

@@ -28,6 +28,7 @@ const GET_COLLECTION = `
       nativeDataFormats
       points
       polygons
+      projects
       relatedUrls
       relatedCollections (
         limit: 3
