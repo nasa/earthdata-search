@@ -729,11 +729,11 @@ describe('GranuleFiltersForm component', () => {
 
           expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(5)
 
-          await user.click(screen.getByRole('button', { name: 'Show all 8 projects' }))
+          await user.click(screen.getByRole('button', { name: 'Show all 8' }))
 
           expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(8)
 
-          await user.click(screen.getByRole('button', { name: 'Show fewer projects' }))
+          await user.click(screen.getByRole('button', { name: 'Show fewer' }))
 
           expect(screen.getAllByRole('checkbox', { name: /^P\d$/ })).toHaveLength(5)
         })
