@@ -36,6 +36,7 @@ const GET_PROJECT_COLLECTIONS = `
         lines
         points
         polygons
+        projects
         relatedCollections (
           limit: 3
         ) {

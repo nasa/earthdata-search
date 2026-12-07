@@ -79,6 +79,7 @@ export const granuleRequestPermittedCmrKeys = [
   'page_size',
   'point',
   'polygon',
+  'project',
   'readable_granule_name',
   'sort_key',
   'temporal',

@@ -16,6 +16,7 @@ export const encodeGranuleFilters = (granuleFilters) => {
     gridCoords,
     onlineOnly,
     orbitNumber,
+    projects,
     readableGranuleName,
     sortKey,
     temporal,
@@ -31,6 +32,7 @@ export const encodeGranuleFilters = (granuleFilters) => {
   if (orbitNumber) pg.on = orbitNumber
   if (equatorCrossingLongitude) pg.ecl = equatorCrossingLongitude
   if (readableGranuleName) pg.id = encodeURIComponent(readableGranuleName.join('!'))
+  if (projects && projects.length > 0) pg.pj = encodeURIComponent(projects.join('!'))
   if (equatorCrossingDate) {
     pg.ecd = encodeTemporal(granuleFilters.equatorCrossingDate)
   }
@@ -61,6 +63,7 @@ export const decodeGranuleFilters = (params = {}) => {
     gsk: sortKey,
     id: readableGranuleName,
     on: orbitNumber,
+    pj: projects,
     oo: onlineOnly,
     qt: temporal,
     ts: tilingSystem
@@ -75,6 +78,7 @@ export const decodeGranuleFilters = (params = {}) => {
   if (orbitNumber) granuleFilters.orbitNumber = orbitNumber
   if (equatorCrossingLongitude) granuleFilters.equatorCrossingLongitude = equatorCrossingLongitude
   if (readableGranuleName) granuleFilters.readableGranuleName = decodeURIComponent(readableGranuleName).split('!')
+  if (projects) granuleFilters.projects = decodeURIComponent(projects).split('!')
   if (equatorCrossingDate) granuleFilters.equatorCrossingDate = decodeTemporal(equatorCrossingDate)
   if (sortKey) granuleFilters.sortKey = sortKey
 
