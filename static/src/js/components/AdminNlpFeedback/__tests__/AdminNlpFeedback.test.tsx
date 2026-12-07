@@ -39,7 +39,6 @@ const buildReportMock = (overrides = {}) => ({
         temporalCount: 25,
         incompleteCount: 10,
         relevancyCount: 75,
-        otherCount: 5,
         ...overrides
       }
     }
@@ -71,7 +70,6 @@ const buildCategoryMock = (category: string) => ({
           keyword: true,
           nlpQuery: 'rainfall in Brazil last summer',
           nlpRequestId: 'request-1',
-          other: false,
           relevancy: false,
           spatial: false,
           temporal: false
@@ -127,9 +125,6 @@ describe('AdminNlpFeedback component', () => {
       expect(within(keywordRow).getByText('40%')).toBeInTheDocument()
       expect(within(keywordRow).getByText('100')).toBeInTheDocument()
 
-      const otherRow = within(report).getByRole('row', { name: /^Other/ })
-      expect(within(otherRow).getByText('2%')).toBeInTheDocument()
-
       expect(screen.getByRole('button', { name: 'Print / Save as PDF' })).toBeInTheDocument()
     })
 
@@ -157,8 +152,7 @@ describe('AdminNlpFeedback component', () => {
           spatialCount: 0,
           temporalCount: 0,
           incompleteCount: 0,
-          relevancyCount: 0,
-          otherCount: 0
+          relevancyCount: 0
         })]
       })
 

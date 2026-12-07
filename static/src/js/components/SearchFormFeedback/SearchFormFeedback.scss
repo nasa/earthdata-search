@@ -104,21 +104,6 @@
     font-size: inherit;
   }
 
-  &__comment-label {
-    margin-bottom: 0.25rem;
-    font-weight: 500;
-  }
-
-  &__comment {
-    font-size: inherit;
-    resize: vertical;
-  }
-
-  &__comment-count {
-    display: block;
-    text-align: right;
-  }
-
   &__actions {
     display: flex;
     justify-content: flex-end;

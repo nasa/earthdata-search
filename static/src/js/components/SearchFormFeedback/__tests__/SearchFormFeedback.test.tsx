@@ -142,7 +142,6 @@ describe('SearchFormFeedback component', () => {
       expect(screen.getByRole('button', { name: 'Wrong date range' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Missed part of my search' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Results aren\'t relevant' })).toBeInTheDocument()
-      expect(screen.getByRole('button', { name: 'Other' })).toBeInTheDocument()
 
       expect(screen.getByRole('button', { name: 'Skip feedback' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Submit feedback' })).toBeInTheDocument()
@@ -204,7 +203,6 @@ describe('SearchFormFeedback component', () => {
                   incomplete: false,
                   keyword: true,
                   nlpRequestId: 'b65c3f7b-91f1-4df3-a61f-13a887a0dbf0',
-                  other: false,
                   relevancy: false,
                   spatial: false,
                   temporal: false
@@ -259,7 +257,6 @@ describe('SearchFormFeedback component', () => {
                   incomplete: false,
                   keyword: true,
                   nlpRequestId: 'b65c3f7b-91f1-4df3-a61f-13a887a0dbf0',
-                  other: false,
                   relevancy: false,
                   spatial: false,
                   temporal: false

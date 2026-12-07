@@ -77,11 +77,6 @@
     white-space: nowrap;
   }
 
-  &__comment {
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
   &__none {
     color: utils.$color__carbon--50;
     font-style: italic;

@@ -366,8 +366,7 @@ export default class DatabaseClient {
           db.raw('COUNT(*) FILTER (WHERE spatial)::int AS spatial_count'),
           db.raw('COUNT(*) FILTER (WHERE temporal)::int AS temporal_count'),
           db.raw('COUNT(*) FILTER (WHERE incomplete)::int AS incomplete_count'),
-          db.raw('COUNT(*) FILTER (WHERE relevancy)::int AS relevancy_count'),
-          db.raw('COUNT(*) FILTER (WHERE other)::int AS other_count')
+          db.raw('COUNT(*) FILTER (WHERE relevancy)::int AS relevancy_count')
         )
         // Dates are YYYY-MM-DD, so compare against the day after `endDate` to include the whole end day
         .where('created_at', '>=', db.raw('?::date', [startDate]))
@@ -411,8 +410,7 @@ export default class DatabaseClient {
           'spatial',
           'temporal',
           'incomplete',
-          'relevancy',
-          'other'
+          'relevancy'
         )
         // Total number of matching rows before limit/offset, used to build pageInfo
         .select(db.raw('count(*) OVER() as total'))
@@ -1102,7 +1100,6 @@ export default class DatabaseClient {
    * @param {string} params.id - The ID of the NLP request
    * @param {boolean} params.incomplete - Whether the feedback is incomplete
    * @param {boolean} params.keyword - The keyword associated with the feedback
-   * @param {boolean} params.other - Other feedback details
    * @param {boolean} params.relevancy - The relevancy of the feedback
    * @param {boolean} params.spatial - The spatial information of the feedback
    * @param {boolean} params.temporal - The temporal information of the feedback
@@ -1112,7 +1109,6 @@ export default class DatabaseClient {
     id,
     incomplete,
     keyword,
-    other,
     relevancy,
     spatial,
     temporal
@@ -1125,7 +1121,6 @@ export default class DatabaseClient {
         .update({
           incomplete,
           keyword,
-          other,
           relevancy,
           spatial,
           temporal,

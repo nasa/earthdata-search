@@ -22,9 +22,6 @@ type NlpFeedbackReport {
 
   "Count of relevancy-related NLP feedback"
   relevancyCount: Int!
-
-  "Count of other NLP feedback"
-  otherCount: Int!
 }
 
 type NlpFeedback {
@@ -51,9 +48,6 @@ type NlpFeedback {
 
   "Indicates if the feedback is related to the collection relevancy"
   relevancy: Boolean
-
-  "Indicates if the feedback is related to other aspects"
-  other: Boolean
 }
 
 enum NlpFeedbackCategory {
@@ -71,9 +65,6 @@ enum NlpFeedbackCategory {
 
   "Collection relevancy feedback"
   RELEVANCY
-
-  "Other feedback"
-  OTHER
 }
 
 type Mutation {
@@ -108,8 +99,5 @@ type Mutation {
 
     "Indicates if the feedback is related to the collection relevancy"
     relevancy: Boolean
-
-    "Indicates if the feedback is related to other aspects"
-    other: Boolean
   ): Boolean
 }

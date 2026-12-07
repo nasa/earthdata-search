@@ -116,7 +116,6 @@ describe('NLP Feedback Resolver', () => {
             incomplete: false,
             keyword: false,
             nlpRequestId: '123',
-            other: false,
             relevancy: false,
             spatial: true,
             temporal: false
@@ -133,7 +132,6 @@ describe('NLP Feedback Resolver', () => {
           id: '123',
           incomplete: false,
           keyword: false,
-          other: false,
           relevancy: false,
           spatial: true,
           temporal: false

@@ -45,8 +45,6 @@ interface NlpFeedbackReport {
   incompleteCount: number
   /** Count of relevancy NLP feedback entries */
   relevancyCount: number
-  /** Count of other NLP feedback entries */
-  otherCount: number
 }
 
 interface AdminNlpFeedbackReportQueryData {
@@ -313,6 +311,10 @@ const AdminNlpFeedback = () => {
                 </>
               )
           }
+
+          <footer className="admin-nlp-feedback__report-footer">
+            <span>{`Generated ${moment().format(DISPLAY_DATE_FORMAT)}`}</span>
+          </footer>
         </article>
       </>
     )

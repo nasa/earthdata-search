@@ -5,7 +5,6 @@ export type NlpFeedbackCategoryEnum =
   | 'TEMPORAL'
   | 'INCOMPLETE'
   | 'RELEVANCY'
-  | 'OTHER'
 
 /** Boolean reason columns on an NLP feedback entry */
 export type NlpFeedbackReasonField =
@@ -14,7 +13,6 @@ export type NlpFeedbackReasonField =
   | 'temporal'
   | 'incomplete'
   | 'relevancy'
-  | 'other'
 
 /** Count keys on the NlpFeedbackReport type that correspond to a reason */
 export type NlpFeedbackCategoryCountKey =
@@ -23,7 +21,6 @@ export type NlpFeedbackCategoryCountKey =
   | 'temporalCount'
   | 'incompleteCount'
   | 'relevancyCount'
-  | 'otherCount'
 
 export interface NlpFeedbackCategoryDefinition {
   /** The NlpFeedbackCategory enum value used to query entries for this reason */
@@ -73,12 +70,5 @@ export const NLP_FEEDBACK_CATEGORIES: NlpFeedbackCategoryDefinition[] = [
     key: 'relevancyCount',
     name: 'Relevancy',
     option: 'Results aren\'t relevant'
-  },
-  {
-    category: 'OTHER',
-    field: 'other',
-    key: 'otherCount',
-    name: 'Other',
-    option: 'Other'
   }
 ]

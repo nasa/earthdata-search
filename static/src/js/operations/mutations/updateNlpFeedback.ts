@@ -5,7 +5,6 @@ const UPDATE_NLP_FEEDBACK = gql`
     $incomplete: Boolean
     $keyword: Boolean
     $nlpRequestId: String!
-    $other: Boolean
     $relevancy: Boolean
     $spatial: Boolean
     $temporal: Boolean
@@ -14,7 +13,6 @@ const UPDATE_NLP_FEEDBACK = gql`
       incomplete: $incomplete
       keyword: $keyword
       nlpRequestId: $nlpRequestId
-      other: $other
       relevancy: $relevancy
       spatial: $spatial
       temporal: $temporal

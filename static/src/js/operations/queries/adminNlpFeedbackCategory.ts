@@ -27,7 +27,6 @@ const ADMIN_NLP_FEEDBACK_CATEGORY = gql`
         keyword
         nlpQuery
         nlpRequestId
-        other
         relevancy
         spatial
         temporal
