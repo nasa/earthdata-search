@@ -6,7 +6,6 @@ export type NlpFeedbackCategoryEnum =
   | 'INCOMPLETE'
   | 'RELEVANCY'
   | 'OTHER'
-  | 'COMMENT'
 
 /** Boolean reason columns on an NLP feedback entry */
 export type NlpFeedbackReasonField =

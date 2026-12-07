@@ -25,9 +25,6 @@ type NlpFeedbackReport {
 
   "Count of other NLP feedback"
   otherCount: Int!
-
-  "Count of NLP feedback with comments"
-  commentCount: Int!
 }
 
 type NlpFeedback {
@@ -57,9 +54,6 @@ type NlpFeedback {
 
   "Indicates if the feedback is related to other aspects"
   other: Boolean
-
-  "The user comment for this NLP request"
-  comment: String
 }
 
 enum NlpFeedbackCategory {
@@ -80,9 +74,6 @@ enum NlpFeedbackCategory {
 
   "Other feedback"
   OTHER
-
-  "Comment feedback"
-  COMMENT
 }
 
 type Mutation {
@@ -120,8 +111,5 @@ type Mutation {
 
     "Indicates if the feedback is related to other aspects"
     other: Boolean
-
-    "The user feedback for this NLP request"
-    comment: String
   ): Boolean
 }

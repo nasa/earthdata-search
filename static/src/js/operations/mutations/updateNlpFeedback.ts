@@ -2,7 +2,6 @@ import { gql } from '@apollo/client'
 
 const UPDATE_NLP_FEEDBACK = gql`
   mutation UpdateNlpFeedback(
-    $comment: String
     $incomplete: Boolean
     $keyword: Boolean
     $nlpRequestId: String!
@@ -12,7 +11,6 @@ const UPDATE_NLP_FEEDBACK = gql`
     $temporal: Boolean
   ) {
     updateNlpFeedback(
-      comment: $comment
       incomplete: $incomplete
       keyword: $keyword
       nlpRequestId: $nlpRequestId

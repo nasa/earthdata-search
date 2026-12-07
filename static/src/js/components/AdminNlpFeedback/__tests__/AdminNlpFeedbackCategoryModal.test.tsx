@@ -30,7 +30,6 @@ const buildEntry = (index: number, overrides = {}) => ({
   incomplete: false,
   relevancy: false,
   other: false,
-  comment: null,
   ...overrides
 })
 
@@ -109,16 +108,14 @@ describe('AdminNlpFeedbackCategoryModal component', () => {
   })
 
   describe('when an entry contains markup', () => {
-    test('renders the query and comment as plain text', async () => {
-      const maliciousComment = '<img src=x alt="injected" onerror="alert(1)"><script>alert(1)</script>'
+    test('renders the query as plain text', async () => {
       const maliciousQuery = '<b onmouseover="alert(1)">rainfall</b>'
 
       setup({
         overrideApolloClientMocks: [buildCategoryMock({
           entries: [
             buildEntry(1, {
-              nlpQuery: maliciousQuery,
-              comment: maliciousComment
+              nlpQuery: maliciousQuery
             })
           ]
         })]
@@ -126,7 +123,6 @@ describe('AdminNlpFeedbackCategoryModal component', () => {
 
       const dialog = await screen.findByRole('dialog', { name: 'Keyword Feedback' })
 
-      expect(await within(dialog).findByText(maliciousComment)).toBeInTheDocument()
       expect(within(dialog).getByText(maliciousQuery)).toBeInTheDocument()
 
       // The markup is shown as literal text, so no element is created from it
@@ -140,8 +136,7 @@ describe('AdminNlpFeedbackCategoryModal component', () => {
         overrideApolloClientMocks: [buildCategoryMock({
           entries: [
             buildEntry(1, {
-              spatial: true,
-              comment: 'Should have searched for precipitation'
+              spatial: true
             }),
             buildEntry(2, {
               keyword: true
@@ -161,10 +156,9 @@ describe('AdminNlpFeedbackCategoryModal component', () => {
       expect(within(firstRow).getByText('request-1')).toBeInTheDocument()
       expect(within(firstRow).getByText('Keyword')).toBeInTheDocument()
       expect(within(firstRow).getByText('Spatial')).toBeInTheDocument()
-      expect(within(firstRow).getByText('Should have searched for precipitation')).toBeInTheDocument()
 
       const secondRow = within(dialog).getByRole('row', { name: /query 2/ })
-      expect(within(secondRow).getByText('No comment')).toBeInTheDocument()
+      expect(within(secondRow).getByText('Keyword')).toBeInTheDocument()
     })
 
     test('requests the next page when paging', async () => {

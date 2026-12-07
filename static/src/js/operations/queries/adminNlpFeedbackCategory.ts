@@ -23,7 +23,6 @@ const ADMIN_NLP_FEEDBACK_CATEGORY = gql`
       }
       count
       adminNlpFeedback {
-        comment
         incomplete
         keyword
         nlpQuery

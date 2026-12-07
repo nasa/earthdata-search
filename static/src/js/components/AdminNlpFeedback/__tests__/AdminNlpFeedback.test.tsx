@@ -40,7 +40,6 @@ const buildReportMock = (overrides = {}) => ({
         incompleteCount: 10,
         relevancyCount: 75,
         otherCount: 5,
-        commentCount: 40,
         ...overrides
       }
     }
@@ -68,7 +67,6 @@ const buildCategoryMock = (category: string) => ({
         },
         count: 1,
         adminNlpFeedback: [{
-          comment: 'Wrong keyword was used',
           incomplete: false,
           keyword: true,
           nlpQuery: 'rainfall in Brazil last summer',
@@ -132,10 +130,6 @@ describe('AdminNlpFeedback component', () => {
       const otherRow = within(report).getByRole('row', { name: /^Other/ })
       expect(within(otherRow).getByText('2%')).toBeInTheDocument()
 
-      // Free text count lives in the footer
-      const footer = within(report).getByRole('contentinfo')
-      expect(within(footer).getByText('40')).toBeInTheDocument()
-
       expect(screen.getByRole('button', { name: 'Print / Save as PDF' })).toBeInTheDocument()
     })
 
@@ -164,8 +158,7 @@ describe('AdminNlpFeedback component', () => {
           temporalCount: 0,
           incompleteCount: 0,
           relevancyCount: 0,
-          otherCount: 0,
-          commentCount: 0
+          otherCount: 0
         })]
       })
 
@@ -190,21 +183,6 @@ describe('AdminNlpFeedback component', () => {
       const dialog = await screen.findByRole('dialog', { name: 'Keyword Feedback' })
 
       expect(await within(dialog).findByText('rainfall in Brazil last summer')).toBeInTheDocument()
-      expect(within(dialog).getByText('Wrong keyword was used')).toBeInTheDocument()
-    })
-
-    test('opens the written comments modal from the footer', async () => {
-      const { user } = setup({
-        overrideApolloClientMocks: [buildReportMock(), buildCategoryMock('COMMENT')]
-      })
-
-      await fillDates(user)
-      await user.click(screen.getByRole('button', { name: 'Generate Report' }))
-      await user.click(await screen.findByRole('button', { name: 'View 40 written comments' }))
-
-      const dialog = await screen.findByRole('dialog', { name: 'Written Comments' })
-
-      expect(await within(dialog).findByText('Wrong keyword was used')).toBeInTheDocument()
     })
 
     test('disables categories with no feedback', async () => {
