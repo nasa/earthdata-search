@@ -5029,6 +5029,34 @@
           "strategy": "mobile",
           "ttfb": 1
         }
+      },
+      "prod": {
+        "desktop": {
+          "accessibilityScore": 92,
+          "bestPracticesScore": 92,
+          "cls": "No value",
+          "date": "2026-12-07",
+          "fcp": 462.38,
+          "inp": "No value",
+          "lcp": 1644.83,
+          "performanceScore": 65,
+          "seoScore": 85,
+          "strategy": "desktop",
+          "ttfb": 2
+        },
+        "mobile": {
+          "accessibilityScore": 88,
+          "bestPracticesScore": 92,
+          "cls": "No value",
+          "date": "2026-12-07",
+          "fcp": 3900.06,
+          "inp": "No value",
+          "lcp": 14036.56,
+          "performanceScore": 39,
+          "seoScore": 85,
+          "strategy": "mobile",
+          "ttfb": 1
+        }
       }
     }
   }
