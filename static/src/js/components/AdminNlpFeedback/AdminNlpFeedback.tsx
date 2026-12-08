@@ -45,10 +45,6 @@ interface NlpFeedbackReport {
   incompleteCount: number
   /** Count of relevancy NLP feedback entries */
   relevancyCount: number
-  /** Count of other NLP feedback entries */
-  otherCount: number
-  /** Count of free text NLP feedback entries */
-  commentCount: number
 }
 
 interface AdminNlpFeedbackReportQueryData {
@@ -170,8 +166,7 @@ const AdminNlpFeedback = () => {
     const {
       totalCount,
       positiveCount,
-      negativeCount,
-      commentCount
+      negativeCount
     } = report
 
     return (
@@ -308,10 +303,9 @@ const AdminNlpFeedback = () => {
                     </table>
 
                     <p className="admin-nlp-feedback__note">
-                      Reasons are selected by users after giving negative feedback, and may
-                      also be identified from their written comments. A single response can
-                      cite no reasons, one reason, or multiple reasons, so percentages may
-                      total less than or more than 100%.
+                      Reasons are selected by users after giving negative feedback. A single
+                      response can cite no reasons, one reason, or multiple reasons, so
+                      percentages may total less than or more than 100%.
                     </p>
                   </section>
                 </>
@@ -319,24 +313,6 @@ const AdminNlpFeedback = () => {
           }
 
           <footer className="admin-nlp-feedback__report-footer">
-            <span>
-              {'Written comments received: '}
-              <button
-                type="button"
-                className="admin-nlp-feedback__drilldown admin-nlp-feedback__drilldown--count"
-                disabled={commentCount === 0}
-                aria-label={`View ${commafy(commentCount)} written comments`}
-                title={commentCount === 0 ? undefined : 'View written comments'}
-                onClick={
-                  () => openCategoryModal({
-                    category: 'COMMENT',
-                    title: 'Written Comments'
-                  })
-                }
-              >
-                {commafy(commentCount)}
-              </button>
-            </span>
             <span>{`Generated ${moment().format(DISPLAY_DATE_FORMAT)}`}</span>
           </footer>
         </article>

@@ -36,8 +36,6 @@ interface NlpFeedbackEntry extends Record<NlpFeedbackReasonField, boolean | null
   nlpRequestId: string
   /** The NLP query associated with this feedback entry */
   nlpQuery: string
-  /** The feedback text associated with this entry, if any */
-  comment: string | null
 }
 
 interface AdminNlpFeedbackCategoryQueryData {
@@ -162,13 +160,12 @@ const AdminNlpFeedbackCategoryModal: React.FC<AdminNlpFeedbackCategoryModalProps
               <th scope="col">Request ID</th>
               <th scope="col">Search Query</th>
               <th scope="col">Reasons</th>
-              <th scope="col">Comment</th>
             </tr>
           </thead>
           <tbody>
             {
               adminNlpFeedback.map((entry) => {
-                const { comment, nlpQuery, nlpRequestId } = entry
+                const { nlpQuery, nlpRequestId } = entry
 
                 const reasons = NLP_FEEDBACK_CATEGORIES.filter(({ field }) => entry[field])
 
@@ -206,13 +203,6 @@ const AdminNlpFeedbackCategoryModal: React.FC<AdminNlpFeedbackCategoryModalProps
                             </span>
                           ))
                           : <span className="admin-nlp-feedback-category-modal__none">None</span>
-                      }
-                    </td>
-                    <td className="admin-nlp-feedback-category-modal__comment">
-                      {
-                        comment?.trim()
-                          ? comment
-                          : <span className="admin-nlp-feedback-category-modal__none">No comment</span>
                       }
                     </td>
                   </tr>

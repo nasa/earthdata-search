@@ -1,10 +1,8 @@
 import { GraphQLError } from 'graphql'
 
-import categorizeNlpFeedback from '../utils/categorizeNlpFeedback'
 import sanitizeUserText from '../utils/sanitizeUserText'
 
-// Matches the limits enforced by the SearchFormFeedback textarea and the nlpSearch handler
-export const MAX_FEEDBACK_LENGTH = 500
+// Matches the limits enforced by the nlpSearch handler
 export const MAX_NLP_QUERY_LENGTH = 500
 
 /**
@@ -55,33 +53,17 @@ export default {
         other,
         relevancy,
         spatial,
-        temporal,
-        comment: rawComment
+        temporal
       } = args
 
-      // Validate before categorizing so oversized input never reaches the LLM
-      const comment = sanitizeUserText(rawComment)
-      assertMaxLength(comment, MAX_FEEDBACK_LENGTH, 'comment')
-
-      // Categorize the feedback field
-      const {
-        incomplete: incompleteFeedback,
-        keyword: keywordFeedback,
-        other: otherFeedback,
-        relevancy: relevancyFeedback,
-        spatial: spatialFeedback,
-        temporal: temporalFeedback
-      } = await categorizeNlpFeedback(comment ?? '')
-
       return databaseClient.updateNlpFeedback({
-        comment,
         id: nlpRequestId,
-        incomplete: incomplete || incompleteFeedback,
-        keyword: keyword || keywordFeedback,
-        other: other || otherFeedback,
-        relevancy: relevancy || relevancyFeedback,
-        spatial: spatial || spatialFeedback,
-        temporal: temporal || temporalFeedback
+        incomplete,
+        keyword,
+        other,
+        relevancy,
+        spatial,
+        temporal
       })
     }
   }

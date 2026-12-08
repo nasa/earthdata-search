@@ -17,8 +17,6 @@ const ADMIN_NLP_FEEDBACK_REPORT = gql`
       temporalCount
       incompleteCount
       relevancyCount
-      otherCount
-      commentCount
     }
   }
 `

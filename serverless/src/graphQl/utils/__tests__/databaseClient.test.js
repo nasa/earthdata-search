@@ -658,9 +658,7 @@ describe('DatabaseClient', () => {
         spatial_count: 50,
         temporal_count: 25,
         incomplete_count: 10,
-        relevancy_count: 75,
-        other_count: 5,
-        comment_count: 40
+        relevancy_count: 75
       }
 
       dbTracker.on('query', (query) => {
@@ -684,9 +682,7 @@ describe('DatabaseClient', () => {
         + 'COUNT(*) FILTER (WHERE spatial)::int AS spatial_count, '
         + 'COUNT(*) FILTER (WHERE temporal)::int AS temporal_count, '
         + 'COUNT(*) FILTER (WHERE incomplete)::int AS incomplete_count, '
-        + 'COUNT(*) FILTER (WHERE relevancy)::int AS relevancy_count, '
-        + 'COUNT(*) FILTER (WHERE other)::int AS other_count, '
-        + 'COUNT(*) FILTER (WHERE NULLIF(TRIM(comment), \'\') IS NOT NULL)::int AS comment_count '
+        + 'COUNT(*) FILTER (WHERE relevancy)::int AS relevancy_count '
         + 'from "nlp_feedback" where "created_at" >= $1::date and "created_at" < $2::date + interval \'1 day\' limit $3'
       )
 
@@ -715,7 +711,7 @@ describe('DatabaseClient', () => {
   })
 
   describe('getNlpFeedbackCategory', () => {
-    const baseSql = 'select "id" as "nlpRequestId", "query" as "nlpQuery", "positive", "keyword", "spatial", "temporal", "incomplete", "relevancy", "other", "comment", count(*) OVER() as total from "nlp_feedback" where "created_at" >= $1::date and "created_at" < $2::date + interval \'1 day\''
+    const baseSql = 'select "id" as "nlpRequestId", "query" as "nlpQuery", "positive", "keyword", "spatial", "temporal", "incomplete", "relevancy", count(*) OVER() as total from "nlp_feedback" where "created_at" >= $1::date and "created_at" < $2::date + interval \'1 day\''
     const orderSql = 'order by "created_at" desc, "id" desc'
 
     const startDate = '2026-01-01'
@@ -765,23 +761,6 @@ describe('DatabaseClient', () => {
 
       expect(queries[0].sql).toEqual(`${baseSql} and "spatial" = $3 ${orderSql} limit $4 offset $5`)
       expect(queries[0].bindings).toEqual([startDate, endDate, true, 10, 30])
-    })
-
-    test('filters to entries with free text when the category is feedback', async () => {
-      dbTracker.on('query', (query) => {
-        query.response([])
-      })
-
-      await databaseClient.getNlpFeedbackCategory({
-        category: 'comment',
-        startDate,
-        endDate
-      })
-
-      const { queries } = dbTracker.queries
-
-      expect(queries[0].sql).toEqual(`${baseSql} and NULLIF(TRIM(comment), '') IS NOT NULL ${orderSql} limit $3`)
-      expect(queries[0].bindings).toEqual([startDate, endDate, 20])
     })
 
     test('returns an error', async () => {
@@ -2384,11 +2363,9 @@ describe('DatabaseClient', () => {
           positive: false,
           incomplete: false,
           keyword: false,
-          other: false,
           relevancy: false,
           spatial: false,
-          temporal: true,
-          comment: 'the temporal value was wrong'
+          temporal: true
         }])
       })
 
@@ -2396,11 +2373,9 @@ describe('DatabaseClient', () => {
         id: 1,
         incomplete: false,
         keyword: false,
-        other: false,
         relevancy: false,
         spatial: false,
-        temporal: true,
-        comment: 'the temporal value was wrong'
+        temporal: true
       })
 
       expect(nlpFeedback).toBeDefined()
@@ -2418,17 +2393,17 @@ describe('DatabaseClient', () => {
         id: 1,
         incomplete: false,
         keyword: false,
-        other: false,
         relevancy: false,
         spatial: false,
-        temporal: true,
-        comment: 'the temporal value was wrong'
+        temporal: true
       })).rejects.toThrow('Failed to update NLP feedback')
 
       const { queries } = dbTracker.queries
 
-      expect(queries[0].sql).toEqual('update "nlp_feedback" set "comment" = $1, "incomplete" = $2, "keyword" = $3, "other" = $4, "relevancy" = $5, "spatial" = $6, "temporal" = $7, "updated_at" = $8 where "id" = $9 returning *')
-      expect(queries[0].bindings).toEqual(['the temporal value was wrong', false, false, false, false, false, true, new Date(mockToday), 1])
+      expect(queries[0].sql).toEqual('update "nlp_feedback" set "incomplete" = $1, "keyword" = $2, "relevancy" = $3, "spatial" = $4, "temporal" = $5, "updated_at" = $6 where "id" = $7 returning *')
+      expect(queries[0].bindings).toEqual(
+        [false, false, false, false, true, new Date(mockToday), 1]
+      )
 
       expect(consoleMock).toHaveBeenCalledTimes(1)
       expect(consoleMock).toHaveBeenCalledWith('Failed to update NLP feedback', expect.any(Error))

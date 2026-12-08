@@ -1,21 +1,7 @@
 import setupServer from './__mocks__/setupServer'
 
-import categorizeNlpFeedback from '../../utils/categorizeNlpFeedback'
-
 import CREATE_NLP_FEEDBACK from '../../../../../static/src/js/operations/mutations/createNlpFeedback'
 import UPDATE_NLP_FEEDBACK from '../../../../../static/src/js/operations/mutations/updateNlpFeedback'
-
-vi.mock('../../utils/categorizeNlpFeedback', () => ({
-  __esModule: true,
-  default: vi.fn().mockResolvedValue({
-    incomplete: false,
-    keyword: false,
-    other: true,
-    relevancy: false,
-    spatial: true,
-    temporal: false
-  })
-}))
 
 describe('NLP Feedback Resolver', () => {
   describe('Mutation', () => {
@@ -127,13 +113,11 @@ describe('NLP Feedback Resolver', () => {
         const response = await server.executeOperation({
           query: UPDATE_NLP_FEEDBACK,
           variables: {
-            comment: 'the box was too large to be useful',
             incomplete: false,
             keyword: false,
             nlpRequestId: '123',
-            other: false,
             relevancy: false,
-            spatial: false,
+            spatial: true,
             temporal: false
           }
         }, {
@@ -145,13 +129,11 @@ describe('NLP Feedback Resolver', () => {
         expect(errors).toBeUndefined()
 
         expect(databaseClient.updateNlpFeedback).toHaveBeenCalledWith({
-          comment: 'the box was too large to be useful',
           id: '123',
           incomplete: false,
           keyword: false,
-          other: true, // Set from categorizeNlpFeedback mock
           relevancy: false,
-          spatial: true, // Set from categorizeNlpFeedback mock
+          spatial: true,
           temporal: false
         })
 
@@ -160,96 +142,6 @@ describe('NLP Feedback Resolver', () => {
         expect(data).toEqual({
           updateNlpFeedback: true
         })
-      })
-
-      test('sanitizes the feedback before categorizing and saving it', async () => {
-        const databaseClient = {
-          updateNlpFeedback: vi.fn().mockResolvedValue(true)
-        }
-
-        const { contextValue, server } = setupServer({
-          databaseClient
-        })
-
-        await server.executeOperation({
-          query: UPDATE_NLP_FEEDBACK,
-          variables: {
-            comment: '  wrong\u0000 location\r\n<script>alert(1)</script>  ',
-            nlpRequestId: '123'
-          }
-        }, {
-          contextValue
-        })
-
-        const expectedComment = 'wrong location\n<script>alert(1)</script>'
-
-        expect(categorizeNlpFeedback).toHaveBeenCalledWith(expectedComment)
-        expect(databaseClient.updateNlpFeedback).toHaveBeenCalledWith(
-          expect.objectContaining({ comment: expectedComment })
-        )
-      })
-
-      test('saves whitespace-only feedback as null without categorizing it', async () => {
-        categorizeNlpFeedback.mockClear()
-        categorizeNlpFeedback.mockResolvedValueOnce({})
-
-        const databaseClient = {
-          updateNlpFeedback: vi.fn().mockResolvedValue(true)
-        }
-
-        const { contextValue, server } = setupServer({
-          databaseClient
-        })
-
-        await server.executeOperation({
-          query: UPDATE_NLP_FEEDBACK,
-          variables: {
-            comment: '   \n  ',
-            keyword: true,
-            nlpRequestId: '123'
-          }
-        }, {
-          contextValue
-        })
-
-        expect(categorizeNlpFeedback).toHaveBeenCalledWith('')
-        expect(databaseClient.updateNlpFeedback).toHaveBeenCalledWith(
-          expect.objectContaining({
-            comment: null,
-            keyword: true
-          })
-        )
-      })
-
-      test('rejects feedback that is too long without categorizing it', async () => {
-        categorizeNlpFeedback.mockClear()
-
-        const databaseClient = {
-          updateNlpFeedback: vi.fn().mockResolvedValue(true)
-        }
-
-        const { contextValue, server } = setupServer({
-          databaseClient
-        })
-
-        const response = await server.executeOperation({
-          query: UPDATE_NLP_FEEDBACK,
-          variables: {
-            comment: 'a'.repeat(501),
-            nlpRequestId: '123'
-          }
-        }, {
-          contextValue
-        })
-
-        const { data, errors } = response.body.singleResult
-
-        expect(errors[0].message).toEqual('comment must be 500 characters or fewer')
-        expect(errors[0].extensions.code).toEqual('BAD_USER_INPUT')
-        expect(data).toEqual({ updateNlpFeedback: null })
-
-        expect(categorizeNlpFeedback).toHaveBeenCalledTimes(0)
-        expect(databaseClient.updateNlpFeedback).toHaveBeenCalledTimes(0)
       })
     })
   })

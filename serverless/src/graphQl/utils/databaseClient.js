@@ -366,10 +366,7 @@ export default class DatabaseClient {
           db.raw('COUNT(*) FILTER (WHERE spatial)::int AS spatial_count'),
           db.raw('COUNT(*) FILTER (WHERE temporal)::int AS temporal_count'),
           db.raw('COUNT(*) FILTER (WHERE incomplete)::int AS incomplete_count'),
-          db.raw('COUNT(*) FILTER (WHERE relevancy)::int AS relevancy_count'),
-          db.raw('COUNT(*) FILTER (WHERE other)::int AS other_count'),
-          // Ignore whitespace-only comments, matching the `comment` category in getNlpFeedbackCategory
-          db.raw('COUNT(*) FILTER (WHERE NULLIF(TRIM(comment), \'\') IS NOT NULL)::int AS comment_count')
+          db.raw('COUNT(*) FILTER (WHERE relevancy)::int AS relevancy_count')
         )
         // Dates are YYYY-MM-DD, so compare against the day after `endDate` to include the whole end day
         .where('created_at', '>=', db.raw('?::date', [startDate]))
@@ -387,7 +384,7 @@ export default class DatabaseClient {
   /**
    * Retrieves NLP feedback entries matching a category within a date range
    * @param {Object} params - Parameters object
-   * @param {string} params.category - The category column to filter by, or `comment` for entries with free text
+   * @param {string} params.category - The category column to filter by
    * @param {string} params.startDate - Start date (inclusive) for the query
    * @param {string} params.endDate - End date (inclusive) for the query
    * @param {number} [params.limit=20] - The maximum number of entries to retrieve
@@ -404,7 +401,7 @@ export default class DatabaseClient {
     try {
       const db = await this.getDbConnection()
 
-      let query = db('nlp_feedback')
+      const query = db('nlp_feedback')
         .select(
           'id as nlpRequestId',
           'query as nlpQuery',
@@ -413,15 +410,14 @@ export default class DatabaseClient {
           'spatial',
           'temporal',
           'incomplete',
-          'relevancy',
-          'other',
-          'comment'
+          'relevancy'
         )
         // Total number of matching rows before limit/offset, used to build pageInfo
         .select(db.raw('count(*) OVER() as total'))
         // Dates are YYYY-MM-DD, so compare against the day after `endDate` to include the whole end day
         .where('created_at', '>=', db.raw('?::date', [startDate]))
         .where('created_at', '<', db.raw('?::date + interval \'1 day\'', [endDate]))
+        .andWhere(category, true)
         // A deterministic order is required for stable pagination
         .orderBy([
           {
@@ -433,13 +429,6 @@ export default class DatabaseClient {
             order: 'desc'
           }
         ])
-
-      if (category === 'comment') {
-        // Ignore whitespace-only comments, matching `comment_count` in getNlpFeedbackReport
-        query = query.andWhereRaw('NULLIF(TRIM(comment), \'\') IS NOT NULL')
-      } else {
-        query = query.andWhere(category, true)
-      }
 
       return await this.executePaginatedQuery({
         query,
@@ -1108,22 +1097,18 @@ export default class DatabaseClient {
   /**
    * Updates the NLP feedback for a given request ID
    * @param {Object} params - Parameters object
-   * @param {string} params.comment - The comment to update
    * @param {string} params.id - The ID of the NLP request
    * @param {boolean} params.incomplete - Whether the feedback is incomplete
    * @param {boolean} params.keyword - The keyword associated with the feedback
-   * @param {boolean} params.other - Other feedback details
    * @param {boolean} params.relevancy - The relevancy of the feedback
    * @param {boolean} params.spatial - The spatial information of the feedback
    * @param {boolean} params.temporal - The temporal information of the feedback
    * @returns {Promise<number>} A promise that resolves to the number of rows updated
    */
   async updateNlpFeedback({
-    comment,
     id,
     incomplete,
     keyword,
-    other,
     relevancy,
     spatial,
     temporal
@@ -1134,10 +1119,8 @@ export default class DatabaseClient {
       const [result] = await db('nlp_feedback')
         .where({ id })
         .update({
-          comment,
           incomplete,
           keyword,
-          other,
           relevancy,
           spatial,
           temporal,

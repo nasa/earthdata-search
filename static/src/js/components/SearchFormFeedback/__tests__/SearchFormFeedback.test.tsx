@@ -142,9 +142,6 @@ describe('SearchFormFeedback component', () => {
       expect(screen.getByRole('button', { name: 'Wrong date range' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Missed part of my search' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Results aren\'t relevant' })).toBeInTheDocument()
-      expect(screen.getByRole('button', { name: 'Other' })).toBeInTheDocument()
-
-      expect(screen.getByRole('textbox', { name: 'Tell us more (optional)' })).toBeInTheDocument()
 
       expect(screen.getByRole('button', { name: 'Skip feedback' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Submit feedback' })).toBeInTheDocument()
@@ -203,11 +200,9 @@ describe('SearchFormFeedback component', () => {
               request: {
                 query: UPDATE_NLP_FEEDBACK,
                 variables: {
-                  comment: '',
                   incomplete: false,
                   keyword: true,
                   nlpRequestId: 'b65c3f7b-91f1-4df3-a61f-13a887a0dbf0',
-                  other: false,
                   relevancy: false,
                   spatial: false,
                   temporal: false
@@ -259,11 +254,9 @@ describe('SearchFormFeedback component', () => {
               request: {
                 query: UPDATE_NLP_FEEDBACK,
                 variables: {
-                  comment: 'This is my feedback.',
                   incomplete: false,
                   keyword: true,
                   nlpRequestId: 'b65c3f7b-91f1-4df3-a61f-13a887a0dbf0',
-                  other: false,
                   relevancy: false,
                   spatial: false,
                   temporal: false
@@ -283,9 +276,6 @@ describe('SearchFormFeedback component', () => {
 
         const wrongKeywordButton = screen.getByRole('button', { name: 'Wrong keyword' })
         await user.click(wrongKeywordButton)
-
-        const feedbackTextArea = screen.getByRole('textbox', { name: 'Tell us more (optional)' })
-        await user.type(feedbackTextArea, 'This is my feedback.')
 
         const submitButton = screen.getByRole('button', { name: 'Submit feedback' })
         await user.click(submitButton)

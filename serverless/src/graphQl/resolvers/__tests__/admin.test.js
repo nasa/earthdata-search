@@ -52,8 +52,6 @@ describe('Admin Resolver', () => {
         temporal: false,
         incomplete: false,
         relevancy: false,
-        other: false,
-        comment: 'Wrong keyword',
         total: 3
       }
 
@@ -103,9 +101,7 @@ describe('Admin Resolver', () => {
               spatial: false,
               temporal: false,
               incomplete: false,
-              relevancy: false,
-              other: false,
-              comment: 'Wrong keyword'
+              relevancy: false
             }],
             count: 3,
             pageInfo: {
@@ -201,9 +197,7 @@ describe('Admin Resolver', () => {
             spatial_count: 50,
             temporal_count: 25,
             incomplete_count: 10,
-            relevancy_count: 75,
-            other_count: 5,
-            comment_count: 40
+            relevancy_count: 75
           })
         }
 
@@ -235,9 +229,7 @@ describe('Admin Resolver', () => {
             spatialCount: 50,
             temporalCount: 25,
             incompleteCount: 10,
-            relevancyCount: 75,
-            otherCount: 5,
-            commentCount: 40
+            relevancyCount: 75
           }
         })
       })

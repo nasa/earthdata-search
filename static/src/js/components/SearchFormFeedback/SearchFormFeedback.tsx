@@ -22,14 +22,11 @@ import { getCollectionsQuery } from '../../zustand/selectors/query'
 
 import './SearchFormFeedback.scss'
 
-const COMMENT_MAX_LENGTH = 500
-
 const THANKS_MESSAGE_DURATION_MS = 5000
 
 /**
  * Renders a "Did we understand your search?" prompt with thumbs up and thumbs down buttons.
- * Clicking thumbs down asks the user what went wrong, in two steps: first selectable reasons,
- * then an optional comment.
+ * Clicking thumbs down asks the user what went wrong.
  */
 const SearchFormFeedback: React.FC = () => {
   const collectionsQuery = useEdscStore(getCollectionsQuery)
@@ -43,7 +40,6 @@ const SearchFormFeedback: React.FC = () => {
   const [hasVotedNegative, setHasVotedNegative] = useState(false)
   const [isNegativeFormOpen, setIsNegativeFormOpen] = useState(false)
   const [selectedReasons, setSelectedReasons] = useState<NlpFeedbackReasonField[]>([])
-  const [comment, setComment] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
 
@@ -109,7 +105,6 @@ const SearchFormFeedback: React.FC = () => {
 
     updateNlpFeedback({
       variables: {
-        comment,
         nlpRequestId,
         ...Object.fromEntries(
           NLP_FEEDBACK_CATEGORIES.map(({ field }) => [field, selectedReasons.includes(field)])
@@ -121,8 +116,8 @@ const SearchFormFeedback: React.FC = () => {
     })
   }
 
-  // Determine if the feedback form can be submitted based on selected reasons or comment content
-  const canSubmit = selectedReasons.length > 0 || comment.trim().length > 0
+  // Determine if the feedback form can be submitted based on selected reasons
+  const canSubmit = selectedReasons.length > 0
 
   if (isHidden) return null
 
@@ -190,29 +185,6 @@ const SearchFormFeedback: React.FC = () => {
                 }
               </div>
             </fieldset>
-
-            <Form.Group controlId="search-form-feedback-comment">
-              <Form.Label className="search-form-feedback__comment-label">
-                Tell us more (optional)
-              </Form.Label>
-              <Form.Control
-                as="textarea"
-                className="search-form-feedback__comment"
-                rows={3}
-                maxLength={COMMENT_MAX_LENGTH}
-                placeholder="What did you expect to find?"
-                value={comment}
-                onChange={
-                  (event) => {
-                    event.stopPropagation()
-                    setComment(event.target.value)
-                  }
-                }
-              />
-              <Form.Text className="search-form-feedback__comment-count">
-                {`${comment.length}/${COMMENT_MAX_LENGTH}`}
-              </Form.Text>
-            </Form.Group>
             <div className="search-form-feedback__actions">
               <Button
                 bootstrapVariant="light"
