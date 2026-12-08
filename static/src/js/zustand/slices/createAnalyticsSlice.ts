@@ -4,18 +4,16 @@ export type AnalyticsSlice = {
   /** The Analytics Slice of the store */
   analytics: {
     /** UTM source parameter from initial page load */
-    // eslint-disable-next-line camelcase
-    utm_source?: string
+    utmSource?: string
     /** UTM medium parameter from initial page load */
-    // eslint-disable-next-line camelcase
-    utm_medium?: string
+    utmMedium?: string
   }
 }
 
 const createAnalyticsSlice: ImmerStateCreator<AnalyticsSlice> = () => ({
   analytics: {
-    utm_source: undefined,
-    utm_medium: undefined
+    utmSource: undefined,
+    utmMedium: undefined
   }
 })
 

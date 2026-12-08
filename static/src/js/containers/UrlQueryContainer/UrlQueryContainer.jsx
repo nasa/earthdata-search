@@ -67,10 +67,8 @@ const UrlQueryContainer = ({
     // TODO Add this back during EDSC-4569
     // timelineQuery: state.timeline.query,
     twoDCoordinateSystemNameFacets: state.facetParams.cmrFacets.two_d_coordinate_system_name,
-    // eslint-disable-next-line camelcase
-    utm_source: state.analytics.utm_source,
-    // eslint-disable-next-line camelcase
-    utm_medium: state.analytics.utm_medium
+    utmSource: state.analytics.utmSource,
+    utmMedium: state.analytics.utmMedium
   }))
 
   // Encode the URL values

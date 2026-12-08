@@ -333,11 +333,11 @@ export const decodeUrlParams = (paramString) => {
   // Extract utm_source and utm_medium for preservation through app state
   const analyticsParams = {}
   if (params.utm_source) {
-    analyticsParams.utm_source = params.utm_source
+    analyticsParams.utmSource = params.utm_source
   }
 
   if (params.utm_medium) {
-    analyticsParams.utm_medium = params.utm_medium
+    analyticsParams.utmMedium = params.utm_medium
   }
 
   return {
@@ -449,14 +449,12 @@ export const encodeUrlQuery = (props) => {
   }
 
   // Preserve utm_source and utm_medium from initial page load
-  if (allProps.utm_source) {
-    // eslint-disable-next-line camelcase
-    encodedQuery.utm_source = allProps.utm_source
+  if (allProps.utmSource) {
+    encodedQuery.utm_source = allProps.utmSource
   }
 
-  if (allProps.utm_medium) {
-    // eslint-disable-next-line camelcase
-    encodedQuery.utm_medium = allProps.utm_medium
+  if (allProps.utmMedium) {
+    encodedQuery.utm_medium = allProps.utmMedium
   }
 
   const paramString = stringify(encodedQuery)
