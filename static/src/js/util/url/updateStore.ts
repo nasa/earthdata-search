@@ -57,7 +57,11 @@ export type UpdateStoreParams = {
   /** Shapefile state */
   shapefile: ShapefileSlice['shapefile'],
   /** Timeline state */
-  timeline: TimelineSlice['timeline']
+  timeline: TimelineSlice['timeline'],
+  /** UTM source parameter */
+  utmSource?: string,
+  /** UTM medium parameter */
+  utmMedium?: string
 }
 
 export const updateStore = async ({
@@ -73,7 +77,9 @@ export const updateStore = async ({
   query,
   selectedRegion,
   shapefile,
-  timeline
+  timeline,
+  utmSource,
+  utmMedium
 }: UpdateStoreParams, newPathname?: string) => {
   const { location } = routerHelper.router?.state || {} as Router['state']
   const { pathname } = location
@@ -104,6 +110,10 @@ export const updateStore = async ({
 
       return ({
         ...zustandState,
+        analytics: {
+          utmSource,
+          utmMedium
+        },
         earthdataEnvironment: {
           currentEnvironment: earthdataEnvironment
         },

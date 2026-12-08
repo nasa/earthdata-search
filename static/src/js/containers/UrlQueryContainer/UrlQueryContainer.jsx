@@ -66,7 +66,9 @@ const UrlQueryContainer = ({
     shapefileId: state.shapefile.shapefileId,
     // TODO Add this back during EDSC-4569
     // timelineQuery: state.timeline.query,
-    twoDCoordinateSystemNameFacets: state.facetParams.cmrFacets.two_d_coordinate_system_name
+    twoDCoordinateSystemNameFacets: state.facetParams.cmrFacets.two_d_coordinate_system_name,
+    utmSource: state.analytics.utmSource,
+    utmMedium: state.analytics.utmMedium
   }))
 
   // Encode the URL values

@@ -1,5 +1,6 @@
 import { StateCreator } from 'zustand'
 
+import type { AnalyticsSlice } from './slices/createAnalyticsSlice'
 import type {
   CollectionMetadata,
   CollectionsMetadata,
@@ -1219,7 +1220,8 @@ export type UserSlice = {
 }
 
 export type EdscStore =
-  CollectionSlice
+  AnalyticsSlice
+  & CollectionSlice
   & CollectionsSlice
   & DataQualitySummariesSlice
   & EarthdataDownloadRedirectSlice
