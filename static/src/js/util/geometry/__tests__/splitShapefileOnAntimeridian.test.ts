@@ -1,3 +1,5 @@
+import { booleanValid, cleanCoords } from '@turf/turf'
+
 import splitShapefileOnAntimeridian from '../splitShapefileOnAntimeridian'
 
 import type { ShapefileFile } from '../../../types/sharedTypes'
@@ -56,7 +58,6 @@ describe('splitShapefileOnAntimeridian', () => {
                   [180, 10.15108171104812],
                   [170, 10],
                   [170, 0],
-                  [170, 0],
                   [180, 0],
                   [180, 10.15108171104812]
                 ]
@@ -92,7 +93,6 @@ describe('splitShapefileOnAntimeridian', () => {
               [180, 10.15108171104812],
               [170, 10],
               [170, 0],
-              [170, 0],
               [180, 0],
               [180, 10.15108171104812]
             ]
@@ -125,7 +125,6 @@ describe('splitShapefileOnAntimeridian', () => {
             [
               [180, 80.1489238834161],
               [170, 80],
-              [170, 70],
               [170, 70],
               [180, 70.28025358554098],
               [180, 80.1489238834161]
@@ -163,7 +162,6 @@ describe('splitShapefileOnAntimeridian', () => {
               [180, 21.172832185162957],
               [160, 20],
               [160, 0],
-              [160, 0],
               [180, 0],
               [180, 21.172832185162957]
             ],
@@ -190,7 +188,7 @@ describe('splitShapefileOnAntimeridian', () => {
   })
 
   describe('when the polygon has a hole that also crosses the antimeridian', () => {
-    test('splits the hole and adds each piece to the polygon that contains it', () => {
+    test('removes the shared antimeridian edge, leaving a single polygon on each side', () => {
       const file = createFile({
         type: 'Polygon',
         coordinates: [
@@ -199,25 +197,25 @@ describe('splitShapefileOnAntimeridian', () => {
         ]
       })
 
-      expect(splitShapefileOnAntimeridian(file).features[0].geometry).toEqual({
+      const splitShapefile = splitShapefileOnAntimeridian(file)
+      const { geometry } = splitShapefile.features[0]
+
+      expect(booleanValid(cleanCoords(geometry))).toBe(true)
+
+      expect(geometry).toEqual({
         type: 'MultiPolygon',
         coordinates: [
           [
             [
-              [180, 21.172832185162957],
-              [160, 20],
-              [160, 0],
               [160, 0],
               [180, 0],
-              [180, 21.172832185162957]
-            ],
-            [
-              [180, 15.220740734412017],
               [180, 5.076733016569712],
               [170, 5],
-              [170, 5],
               [170, 15],
-              [180, 15.220740734412017]
+              [180, 15.220740734412017],
+              [180, 21.172832185162957],
+              [160, 20],
+              [160, 0]
             ]
           ],
           [
@@ -226,14 +224,11 @@ describe('splitShapefileOnAntimeridian', () => {
               [-160, 0],
               [-160, 20],
               [-180, 21.172832185162957],
-              [-180, 0]
-            ],
-            [
-              [-180, 5.076733016569712],
               [-180, 15.220740734412017],
               [-170, 15],
               [-170, 5],
-              [-180, 5.076733016569712]
+              [-180, 5.076733016569712],
+              [-180, 0]
             ]
           ]
         ]
@@ -255,7 +250,6 @@ describe('splitShapefileOnAntimeridian', () => {
             [
               [-180, 80],
               [-90, 80],
-              [0, 80],
               [0, 80],
               [90, 80],
               [180, 80],
@@ -291,7 +285,6 @@ describe('splitShapefileOnAntimeridian', () => {
             [
               [180, 10.15108171104812],
               [170, 10],
-              [170, 0],
               [170, 0],
               [180, 0],
               [180, 10.15108171104812]

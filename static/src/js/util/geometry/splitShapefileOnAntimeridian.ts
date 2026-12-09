@@ -3,15 +3,19 @@ import { dividePolygon } from '@edsc/geo-utils'
 import {
   booleanClockwise,
   booleanContains,
+  difference,
+  featureCollection,
   polygon as turfPolygon
 } from '@turf/turf'
-import type { Feature, Position } from 'geojson'
+import type {
+  Feature,
+  Polygon,
+  Position
+} from 'geojson'
 
-import type { ShapefileFile } from '../../types/sharedTypes'
+import type { Coordinate, ShapefileFile } from '../../types/sharedTypes'
 
-type LatLng = { lat: number, lng: number }
-
-// A ring crosses the antimeridian if any longitude is outside of [-180, 180], or if two
+// A ring (closed outline of a polygon) crosses the antimeridian if any longitude is outside of [-180, 180], or if two
 // consecutive points are more than 180 degrees of longitude apart (the shortest path between
 // them crosses the antimeridian)
 const ringCrossesAntimeridian = (ring: Position[]) => ring.some(([lng], index) => {
@@ -53,9 +57,24 @@ const divideRing = (ring: Position[]): Position[][] => {
   })))
 
   return interiors
-    .map((interior: LatLng[]) => closeRing(interior.map(({ lng, lat }) => [lng, lat])))
+    .map((interior: Coordinate[]) => closeRing(interior.map(({ lng, lat }) => [lng, lat])))
     // A valid GeoJSON linear ring needs at least 4 positions
     .filter((dividedRing: Position[]) => dividedRing.length >= 4)
+}
+
+// Remove the hole from the polygon. Returns the resulting polygons, as removing a hole that
+// touches the exterior could result in more than one polygon
+const subtractHole = (polygon: Position[][], hole: Position[]): Position[][][] => {
+  const result = difference(featureCollection<Polygon>([
+    turfPolygon(polygon),
+    turfPolygon([hole])
+  ]))
+
+  if (!result) return []
+
+  const { geometry } = result
+
+  return geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
 }
 
 // Divide a polygon (exterior ring plus optional holes) into multiple polygons. Each hole
@@ -63,17 +82,37 @@ const divideRing = (ring: Position[]): Position[][] => {
 const dividePolygonWithHoles = (polygon: Position[][]): Position[][][] => {
   const [exterior, ...holes] = polygon
 
-  const dividedPolygons = divideRing(exterior).map((ring) => [makeCounterClockwise(ring)])
+  // `exterior` is a closed ring, remove the last coordinate to avoid duplication
+  const openExterior = exterior.slice(0, -1)
+
+  let dividedPolygons = divideRing(openExterior).map((ring) => [makeCounterClockwise(ring)])
 
   holes.forEach((hole) => {
+    const holeCrossesAntimeridian = ringCrossesAntimeridian(hole)
+
     divideRing(hole).forEach((holePiece) => {
       const holePolygon = turfPolygon([holePiece])
 
-      const containingPolygon = dividedPolygons.find(
+      const containingIndex = dividedPolygons.findIndex(
         ([dividedExterior]) => booleanContains(turfPolygon([dividedExterior]), holePolygon)
       )
 
-      if (containingPolygon) containingPolygon.push(makeClockwise(holePiece))
+      if (containingIndex === -1) return
+
+      // A hole that crosses the antimeridian is divided into pieces that share an edge with
+      // the divided exterior along the antimeridian, which is not a valid hole. Remove the
+      // hole piece from the exterior instead, so the shared edge is removed.
+      if (holeCrossesAntimeridian) {
+        dividedPolygons = [
+          ...dividedPolygons.slice(0, containingIndex),
+          ...subtractHole(dividedPolygons[containingIndex], holePiece),
+          ...dividedPolygons.slice(containingIndex + 1)
+        ]
+
+        return
+      }
+
+      dividedPolygons[containingIndex].push(makeClockwise(holePiece))
     })
   })
 
