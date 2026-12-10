@@ -296,7 +296,6 @@ describe('Home', () => {
 
             expect(screen.getByRole('button', { name: /cancel/i })).toBeInTheDocument()
             expect(screen.getByRole('button', { name: /cancel/i })).toBeEnabled()
-            expect(Spinner).not.toHaveBeenCalled()
           })
         })
 
@@ -571,28 +570,8 @@ describe('Home', () => {
         expect(zustandState.home.setShowNlpSearchUnavailableBanner).toHaveBeenCalledTimes(0)
 
         expect(useQuery).toHaveBeenCalledWith(NLP_SEARCH_STATUS, {
-          fetchPolicy: 'network-only',
           skip: false
         })
-      })
-
-      test('renders only a spinner while the NLP search status is loading', () => {
-        (useQuery as Mock).mockReturnValue({
-          data: undefined,
-          loading: true
-        })
-
-        setup()
-
-        expect(Spinner).toHaveBeenCalledTimes(1)
-        expect(Spinner).toHaveBeenCalledWith({
-          className: 'root__spinner spinner spinner--dots spinner--small',
-          dataTestId: 'home-nlp-search-status-spinner',
-          type: 'dots'
-        }, {})
-
-        expect(screen.queryByText("Search NASA's 42 Earth observations")).not.toBeInTheDocument()
-        expect(screen.queryByRole('radio', { name: 'Enhanced BETA' })).not.toBeInTheDocument()
       })
     })
 
@@ -676,7 +655,6 @@ describe('Home', () => {
       setup()
 
       expect(useQuery).toHaveBeenCalledWith(NLP_SEARCH_STATUS, {
-        fetchPolicy: 'network-only',
         skip: true
       })
 

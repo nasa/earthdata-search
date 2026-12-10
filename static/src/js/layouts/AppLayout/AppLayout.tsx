@@ -21,6 +21,7 @@ import UrlQueryContainer from '../../containers/UrlQueryContainer/UrlQueryContai
 import WrappingContainer from '../../containers/WrappingContainer/WrappingContainer'
 import UserLoader from '../../components/UserLoader/UserLoader'
 import NlpSearchUnavailableBanner from '../../components/NlpSearchUnavailableBanner/NlpSearchUnavailableBanner'
+import NlpStatusLoader from '../../components/NlpStatusLoader/NlpStatusLoader'
 
 const AppLayout = () => (
   <>
@@ -31,13 +32,15 @@ const AppLayout = () => (
     <NlpSearchUnavailableBanner />
     <EdlTokenLoader>
       <UserLoader>
-        <UrlQueryContainer>
-          <WrappingContainer>
-            <SecondaryToolbar />
-            <Outlet />
-          </WrappingContainer>
-          <Footer />
-        </UrlQueryContainer>
+        <NlpStatusLoader>
+          <UrlQueryContainer>
+            <WrappingContainer>
+              <SecondaryToolbar />
+              <Outlet />
+            </WrappingContainer>
+            <Footer />
+          </UrlQueryContainer>
+        </NlpStatusLoader>
       </UserLoader>
     </EdlTokenLoader>
   </>
