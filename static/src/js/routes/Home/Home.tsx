@@ -24,7 +24,6 @@ import {
 import Button from '../../components/Button/Button'
 import EDSCIcon from '../../components/EDSCIcon/EDSCIcon'
 import NlpSearchStatus from '../../components/NlpSearchStatus/NlpSearchStatus'
-import Spinner from '../../components/Spinner/Spinner'
 
 // @ts-expect-error: Types do not exist for this file
 import PortalLinkContainer from '../../containers/PortalLinkContainer/PortalLinkContainer'
@@ -73,6 +72,8 @@ import { getCollectionsPageInfo } from '../../zustand/selectors/collections'
 import { getCollectionsQuery } from '../../zustand/selectors/query'
 import { getNlpSearchMode } from '../../zustand/selectors/growthbook'
 
+import { type NlpSearchStatusQueryData } from '../../components/NlpStatusLoader/NlpStatusLoader'
+
 import './Home.scss'
 // TODO: Clean up css so preloading this file is not necessary
 import '../../components/SearchForm/SearchForm.scss'
@@ -97,16 +98,6 @@ const preloadRoutes = () => {
   // @ts-expect-error: Types are not defined in this file
   import('../../components/SearchTour/SearchTour')
   import('../../containers/MapContainer/MapContainer')
-}
-
-/**
- * NLP search status GraphQL query result type
- */
-interface NlpSearchStatusQueryData {
-  nlpSearchStatus: {
-    /** Whether NLP search is temporarily disabled */
-    disabled: boolean
-  }
 }
 
 export interface HomeTopic {
@@ -198,13 +189,13 @@ export const Home: React.FC = () => {
   // Check if NLP search is enabled. If so, utlize the nlp endpoint and alert users of the change through UI elements.
   const isNlpEnabled = nlpSearchEnabled === 'true'
 
-  // Check whether NLP search has been temporarily disabled. The page waits for this
-  // result so it doesn't render the Enhanced search mode and then switch away from it.
+  // Check whether NLP search has been temporarily disabled. `NlpStatusLoader` uses this same useQuery
+  // to block rendering of this component until the status is known. The data returned here is pulled from
+  // the Apollo client cache, so it doesn't trigger a network request. This ensures the component
+  // has the correct status immediately, so it doesn't render the Enhanced search mode and then switch away from it.
   const {
-    data: nlpSearchStatusData,
-    loading: isNlpSearchStatusLoading
+    data: nlpSearchStatusData
   } = useQuery<NlpSearchStatusQueryData>(NLP_SEARCH_STATUS, {
-    fetchPolicy: 'network-only',
     skip: !isNlpEnabled
   })
 
@@ -239,11 +230,11 @@ export const Home: React.FC = () => {
   const isNlpSearchActive = isNlpEnabled && searchMode === nlpSearchMode
 
   useEffect(() => {
-    // Focus the search input once it has rendered (after the NLP status has loaded)
-    if (!isNlpSearchStatusLoading && inputRef.current) {
-      inputRef.current.focus()
+    // Focus the search input once it has rendered
+    if (inputRef.current) {
+      inputRef.current?.focus()
     }
-  }, [isNlpSearchStatusLoading])
+  }, [])
 
   useEffect(() => {
     // This event listener is used to load the Search and Map components
@@ -411,16 +402,6 @@ export const Home: React.FC = () => {
 
   const isSearchInputDisabled = isNlpSearchActive && isNlpStreaming
   const shouldShowNlpStatus = isNlpSearchActive && hasSubmittedNlpSearch && !!activeNlpPrompt
-
-  if (isNlpSearchStatusLoading) {
-    return (
-      <Spinner
-        dataTestId="home-nlp-search-status-spinner"
-        type="dots"
-        className="root__spinner spinner spinner--dots spinner--small"
-      />
-    )
-  }
 
   return (
     <main className="route-wrapper route-wrapper--content-page route-wrapper--home">

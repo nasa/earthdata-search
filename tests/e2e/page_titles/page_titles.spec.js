@@ -139,9 +139,7 @@ test.describe('page titles', () => {
 
           if (query.includes('query GetUser')) {
             await MockGetUserRoute(route)
-          }
-
-          if (query.includes('createProject')) {
+          } else if (query.includes('createProject')) {
             await route.fulfill({
               json: {
                 data: {
@@ -155,6 +153,8 @@ test.describe('page titles', () => {
                 }
               }
             })
+          } else {
+            await route.fallback()
           }
         })
 
@@ -277,7 +277,7 @@ test.describe('page titles', () => {
 
     test.describe('when managing subscriptions', () => {
       test('shows the subscriptions title', async ({ page }) => {
-        await page.route(/graphql/, async (route) => {
+        await page.route('**/graphql', async (route) => {
           const request = JSON.parse(route.request().postData())
 
           // Apollo Client calls have the query here
@@ -291,13 +291,13 @@ test.describe('page titles', () => {
 
           if (query.includes('query GetUser')) {
             await MockGetUserRoute(route)
-          }
-
-          if (query.includes('getSubscriptions')) {
+          } else if (query.includes('getSubscriptions')) {
             await route.fulfill({
               json: subscriptionsResponse,
               headers: subscriptionsHeaders
             })
+          } else {
+            await route.fallback()
           }
         })
 

@@ -24,6 +24,7 @@ import UrlQueryContainer from '../../../containers/UrlQueryContainer/UrlQueryCon
 // @ts-expect-error The file does not have types
 import WrappingContainer from '../../../containers/WrappingContainer/WrappingContainer'
 import UserLoader from '../../../components/UserLoader/UserLoader'
+import NlpStatusLoader from '../../../components/NlpStatusLoader/NlpStatusLoader'
 import NlpSearchUnavailableBanner from '../../../components/NlpSearchUnavailableBanner/NlpSearchUnavailableBanner'
 
 vi.mock('../../../components/EdlTokenLoader/EdlTokenLoader', () => ({ default: vi.fn(({ children }) => <div>{children}</div>) }))
@@ -36,6 +37,7 @@ vi.mock('../../../components/SecondaryToolbar/SecondaryToolbar', () => ({ defaul
 vi.mock('../../../containers/UrlQueryContainer/UrlQueryContainer', () => ({ default: vi.fn(({ children }) => <div>{children}</div>) }))
 vi.mock('../../../containers/WrappingContainer/WrappingContainer', () => ({ default: vi.fn(({ children }) => <div>{children}</div>) }))
 vi.mock('../../../components/UserLoader/UserLoader', () => ({ default: vi.fn(({ children }) => <div>{children}</div>) }))
+vi.mock('../../../components/NlpStatusLoader/NlpStatusLoader', () => ({ default: vi.fn(({ children }) => <div>{children}</div>) }))
 vi.mock('../../../components/NlpSearchUnavailableBanner/NlpSearchUnavailableBanner', () => ({ default: vi.fn(() => <div />) }))
 
 vi.mock('react-router', async () => ({
@@ -73,6 +75,14 @@ describe('AppLayout', () => {
 
     expect(UserLoader).toHaveBeenCalledTimes(1)
     expect(UserLoader).toHaveBeenCalledWith(
+      {
+        children: expect.anything()
+      },
+      {}
+    )
+
+    expect(NlpStatusLoader).toHaveBeenCalledTimes(1)
+    expect(NlpStatusLoader).toHaveBeenCalledWith(
       {
         children: expect.anything()
       },

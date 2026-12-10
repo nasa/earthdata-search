@@ -74,10 +74,12 @@ test.describe('When clicking on a granule on the map', () => {
       })
     })
 
-    await page.route(/graphql$/, async (route) => {
+    await page.route('**/graphql', async (route) => {
       const { query } = JSON.parse(route.request().postData())
       if (query.includes('GetColorMaps')) {
         await route.fulfill({ colormaps: [] })
+      } else {
+        await route.fallback()
       }
     })
 

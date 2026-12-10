@@ -46,9 +46,7 @@ test.describe('Download spec', () => {
 
       if (query.includes('query GetUser')) {
         await MockGetUserRoute(route)
-      }
-
-      if (query.includes('mutation CreateRetrieval')) {
+      } else if (query.includes('mutation CreateRetrieval')) {
         await route.fulfill({
           json: {
             data: {
@@ -62,27 +60,21 @@ test.describe('Download spec', () => {
             'content-type': 'application/json'
           }
         })
-      }
-
-      if (query.includes('query GetRetrieval(')) {
+      } else if (query.includes('query GetRetrieval(')) {
         await route.fulfill({
           json: retrieval,
           headers: {
             'content-type': 'application/json'
           }
         })
-      }
-
-      if (query.includes('query GetRetrievalCollection')) {
+      } else if (query.includes('query GetRetrievalCollection')) {
         await route.fulfill({
           json: retrievalCollection,
           headers: {
             'content-type': 'application/json'
           }
         })
-      }
-
-      if (query.includes('query GetRetrievalGranuleLinks')) {
+      } else if (query.includes('query GetRetrievalGranuleLinks')) {
         if (variables.cursor === null) {
           await route.fulfill({
             json: {
@@ -122,6 +114,8 @@ test.describe('Download spec', () => {
             }
           })
         }
+      } else {
+        await route.fallback()
       }
     })
 
