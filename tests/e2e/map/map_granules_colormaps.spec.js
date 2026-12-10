@@ -114,10 +114,12 @@ test.describe('Map: Colormap interactions', () => {
         })
       })
 
-      await page.route(/graphql$/, async (route) => {
+      await page.route('**/graphql', async (route) => {
         const { query } = JSON.parse(route.request().postData())
         if (query.includes('GetColorMaps')) {
           await route.fulfill({ json: colormapMock })
+        } else {
+          await route.fallback()
         }
       })
 

@@ -957,6 +957,8 @@ test.describe('Map: Spatial interactions', () => {
                 json: reachSearchBody,
                 headers: {}
               })
+            } else {
+              await route.fallback()
             }
           })
 
@@ -1017,9 +1019,7 @@ test.describe('Map: Spatial interactions', () => {
                 json: hucSearchBody,
                 headers: {}
               })
-            }
-
-            if (query.includes('mutation CreateProject')) {
+            } else if (query.includes('mutation CreateProject')) {
               await route.fulfill({
                 json: {
                   data: {
@@ -1030,6 +1030,8 @@ test.describe('Map: Spatial interactions', () => {
                 },
                 headers: {}
               })
+            } else {
+              await route.fallback()
             }
           })
 
@@ -1675,6 +1677,8 @@ test.describe('Map: Spatial interactions', () => {
                 json: reachSearchBody,
                 headers: {}
               })
+            } else {
+              await route.fallback()
             }
           })
 
@@ -1736,9 +1740,7 @@ test.describe('Map: Spatial interactions', () => {
                 json: hucSearchBody,
                 headers: {}
               })
-            }
-
-            if (query.includes('mutation CreateProject')) {
+            } else if (query.includes('mutation CreateProject')) {
               await route.fulfill({
                 json: {
                   data: {
@@ -1749,6 +1751,8 @@ test.describe('Map: Spatial interactions', () => {
                 },
                 headers: {}
               })
+            } else {
+              await route.fallback()
             }
           })
 

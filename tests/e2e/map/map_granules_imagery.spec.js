@@ -85,7 +85,7 @@ test.describe('Map: imagery and layer-picker interactions', () => {
           })
         })
 
-        await page.route(/graphql$/, async (route) => {
+        await page.route('**/graphql', async (route) => {
           const { query } = JSON.parse(route.request().postData())
 
           // Return empty colormap body
@@ -95,6 +95,8 @@ test.describe('Map: imagery and layer-picker interactions', () => {
                 colormaps: []
               }
             })
+          } else {
+            await route.fallback()
           }
         })
 
@@ -172,11 +174,15 @@ test.describe('Map: imagery and layer-picker interactions', () => {
           })
         })
 
-        await page.route(/graphql$/, async (route) => {
-          // Return empty colormap body
-          await route.fulfill({
-            colormaps: []
-          })
+        await page.route('**/graphql', async (route) => {
+          const { query } = JSON.parse(route.request().postData())
+          if (query.includes('GetColorMaps')) {
+            await route.fulfill({
+              colormaps: []
+            })
+          } else {
+            await route.fallback()
+          }
         })
       })
 

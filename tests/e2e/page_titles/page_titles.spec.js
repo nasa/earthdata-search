@@ -125,7 +125,7 @@ test.describe('page titles', () => {
       test.beforeEach(async ({ page }) => {
         const authHeaders = getAuthHeaders()
 
-        await page.route(/graphql/, async (route) => {
+        await page.route('**/graphql', async (route) => {
           const request = JSON.parse(route.request().postData())
 
           // Apollo Client calls have the query here
@@ -277,7 +277,7 @@ test.describe('page titles', () => {
 
     test.describe('when managing subscriptions', () => {
       test('shows the subscriptions title', async ({ page }) => {
-        await page.route(/graphql/, async (route) => {
+        await page.route('**/graphql', async (route) => {
           const request = JSON.parse(route.request().postData())
 
           // Apollo Client calls have the query here

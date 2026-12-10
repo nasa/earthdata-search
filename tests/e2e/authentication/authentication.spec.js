@@ -32,7 +32,7 @@ test.describe('Authentication', () => {
       })
     })
 
-    await page.route(/graphql/, async (route) => {
+    await page.route('**/graphql', async (route) => {
       const request = JSON.parse(route.request().postData())
 
       // Apollo Client calls have the query here
