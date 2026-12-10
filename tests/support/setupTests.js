@@ -88,7 +88,8 @@ const handleImage = async (route, page) => {
 export const setupTests = async ({
   context,
   dontShowTour = true,
-  page
+  page,
+  mockNlpStatus = true
 }) => {
   // Set the 'dontShowTour' flag in localStorage
   await context.addInitScript((value) => {
@@ -136,6 +137,40 @@ export const setupTests = async ({
   await page.route(/relevancy_logger/, (route) => route.fulfill({
     status: 200
   }))
+
+  if (mockNlpStatus) {
+    await page.route(/graphql/, async (route) => {
+      const request = JSON.parse(route.request().postData())
+
+      // Apollo Client calls have the query here
+      let { query } = request
+
+      if (!query) {
+        // Axios GraphQL calls have the query here
+        const { data } = request;
+        ({ query } = data)
+      }
+
+      console.log('🚀 ~ setupTests.js:150 ~ setupTests ~ query:', query)
+
+      if (query.includes('query NlpSearchStatus')) {
+        await route.fulfill({
+          json: {
+            data: {
+              nlpSearchStatus: {
+                disabled: false
+              }
+            }
+          },
+          headers: {
+            'content-type': 'application/json'
+          }
+        })
+      } else {
+        await route.fallback()
+      }
+    })
+  }
 }
 
 /**

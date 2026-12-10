@@ -14,8 +14,8 @@ const expectedCollectionCount = 6
 test.describe('Authentication', () => {
   test.beforeEach(async ({ page, context }) => {
     await setupTests({
-      page,
-      context
+      context,
+      page
     })
 
     await page.setViewportSize({
@@ -68,13 +68,13 @@ test.describe('Authentication', () => {
           },
           headers: graphQlHeaders
         })
-      }
-
-      if (query.includes('query GetSubscriptions')) {
+      } else if (query.includes('query GetSubscriptions')) {
         await route.fulfill({
           json: getSubscriptionsGraphQlBody,
           headers: graphQlHeaders
         })
+      } else {
+        await route.fallback()
       }
     })
   })
