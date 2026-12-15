@@ -1,4 +1,5 @@
 import axios from 'axios'
+import camelcaseKeys from 'camelcase-keys'
 
 import { getApplicationConfig } from '../../../sharedUtils/config'
 import { getClientId } from '../../../sharedUtils/getClientId'
@@ -9,6 +10,10 @@ import { prepareExposeHeaders } from '../util/cmr/prepareExposeHeaders'
 import { renderOpenSearchTemplate } from './renderOpenSearchTemplate'
 import { requestTimeout } from '../util/requestTimeout'
 import { wrapAxios } from '../util/wrapAxios'
+import { getOpenSearchOsddLink } from '../../../sharedUtils/getOpenSearchOsddLink'
+import { doSearchRequest } from '../util/cmr/doSearchRequest'
+import { getAuthorizerContext } from '../util/getAuthorizerContext'
+import { determineEarthdataEnvironment } from '../util/determineEarthdataEnvironment'
 
 const wrappedAxios = wrapAxios(axios)
 
@@ -24,10 +29,13 @@ const openSearchGranuleSearch = async (event) => {
     'Content-Type': 'application/xml'
   }
 
-  const { body } = event
-  const { params } = JSON.parse(body)
+  const { body, headers } = event
 
-  const { echoCollectionId, openSearchOsdd } = params
+  const { jwtToken } = getAuthorizerContext(event)
+  const earthdataEnvironment = determineEarthdataEnvironment(headers)
+  const { params, requestId } = JSON.parse(body)
+
+  const { echoCollectionId } = params
 
   // Whitelist parameters supplied by the request
   const permittedOpenSearchParams = [
@@ -46,9 +54,45 @@ const openSearchGranuleSearch = async (event) => {
 
   console.log(`Filtered parameters: ${Object.keys(obj)}`)
 
-  const openSearchUrlResponse = await getOpenSearchGranulesUrl(echoCollectionId, openSearchOsdd)
+  let openSearchUrlResponse
 
-  console.log(`Completed OSDD request with status ${openSearchUrlResponse.statusCode}.`)
+  try {
+    // Fetch the collection metadata to find the openSearchOsdd
+    const collectionResult = await doSearchRequest({
+      earthdataEnvironment,
+      jwtToken,
+      method: 'get',
+      requestId,
+      path: '/search/collections.json',
+      params: {
+        concept_id: echoCollectionId,
+        include_has_granules: true,
+        include_tags: 'opensearch.granule.osdd'
+      }
+    })
+
+    const { body: collectionResultBody } = collectionResult
+    const { feed } = JSON.parse(collectionResultBody)
+    const { entry } = feed
+    const collectionMetadata = entry[0]
+
+    const openSearchOsddUrl = getOpenSearchOsddLink(camelcaseKeys(collectionMetadata))
+
+    openSearchUrlResponse = await getOpenSearchGranulesUrl(echoCollectionId, openSearchOsddUrl)
+
+    console.log(`Completed OSDD request with status ${openSearchUrlResponse.statusCode}.`)
+  } catch (error) {
+    console.log('Error occurred while fetching OpenSearch granules URL:', error)
+
+    return {
+      isBase64Encoded: false,
+      statusCode: openSearchUrlResponse ? openSearchUrlResponse.statusCode : 500,
+      headers: responseHeaders,
+      body: JSON.stringify({
+        errors: [error.message]
+      })
+    }
+  }
 
   if (openSearchUrlResponse.statusCode !== 200) {
     const { body: jsonBody } = openSearchUrlResponse

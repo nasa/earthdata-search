@@ -10,8 +10,55 @@ import {
 import openSearchGranuleSearch from '../handler'
 
 describe('handler', () => {
+  describe('when retrieving the osdd fails', () => {
+    test('returns the error', async () => {
+      nock(/cmr/)
+        .get(/search\/collections.json/)
+        .reply(500)
+
+      const event = {
+        body: JSON.stringify({
+          params: {
+            echoCollectionId: 'C1597928934-NOAA_NCEI'
+          }
+        })
+      }
+
+      const response = await openSearchGranuleSearch(event)
+
+      expect(response).toEqual({
+        body: JSON.stringify({
+          errors: ['Cannot destructure property \'entry\' of \'feed\' as it is undefined.']
+        }),
+        headers: {
+          'Access-Control-Allow-Credentials': true,
+          'Access-Control-Allow-Headers': '*',
+          'Access-Control-Allow-Origin': '*',
+          'Content-Type': 'application/xml'
+        },
+        isBase64Encoded: false,
+        statusCode: 500
+      })
+    })
+  })
+
   describe('when retrieving the collection url fails', () => {
     test('returns the error', async () => {
+      nock(/cmr/)
+        .get(/search\/collections.json/)
+        .reply(200, {
+          feed: {
+            entry: [{
+              id: 'C1597928934-NOAA_NCEI',
+              has_granules: true,
+              links: [{
+                rel: 'http://esipfed.org/ns/fedsearch/1.1/search#',
+                href: 'https://cwic.wgiss.ceos.org/opensearch/datasets/C1597928934-NOAA_NCEI/osdd.xml?clientId=eed-edsc-dev'
+              }]
+            }]
+          }
+        })
+
       nock(/cwic/)
         .get(/opensearch/)
         .reply(400, openSearchOsddErrorResponse, {
@@ -21,8 +68,7 @@ describe('handler', () => {
       const event = {
         body: JSON.stringify({
           params: {
-            echoCollectionId: 'C1597928934-NOAA_NCEI',
-            openSearchOsdd: 'https://cwic.wgiss.ceos.org/opensearch/datasets/C1597928934-NOAA_NCEI/osdd.xml?clientId=eed-edsc-dev'
+            echoCollectionId: 'C1597928934-NOAA_NCEI'
           }
         })
       }
@@ -48,6 +94,21 @@ describe('handler', () => {
   describe('when retrieving the collection url succeeds', () => {
     describe('when retrieving the granules succeeds', () => {
       test('returns the granules', async () => {
+        nock(/cmr/)
+          .get(/search\/collections.json/)
+          .reply(200, {
+            feed: {
+              entry: [{
+                id: 'C1597928934-NOAA_NCEI',
+                has_granules: true,
+                links: [{
+                  rel: 'http://esipfed.org/ns/fedsearch/1.1/search#',
+                  href: 'https://cwic.wgiss.ceos.org/opensearch/datasets/C1597928934-NOAA_NCEI/osdd.xml?clientId=eed-edsc-dev'
+                }]
+              }]
+            }
+          })
+
         nock(/cwic/)
           .get(/opensearch\/datasets/)
           .reply(200, openSearchOsddResponse, {
@@ -63,8 +124,7 @@ describe('handler', () => {
         const event = {
           body: JSON.stringify({
             params: {
-              echoCollectionId: 'C1597928934-NOAA_NCEI',
-              openSearchOsdd: 'https://cwic.wgiss.ceos.org/opensearch/datasets/C1597928934-NOAA_NCEI/osdd.xml?clientId=eed-edsc-dev'
+              echoCollectionId: 'C1597928934-NOAA_NCEI'
             }
           })
         }
@@ -83,6 +143,21 @@ describe('handler', () => {
 
     describe('when retrieving the granules fails', () => {
       test('returns an error', async () => {
+        nock(/cmr/)
+          .get(/search\/collections.json/)
+          .reply(200, {
+            feed: {
+              entry: [{
+                id: 'C1597928934-NOAA_NCEI',
+                has_granules: true,
+                links: [{
+                  rel: 'http://esipfed.org/ns/fedsearch/1.1/search#',
+                  href: 'https://cwic.wgiss.ceos.org/opensearch/datasets/C1597928934-NOAA_NCEI/osdd.xml?clientId=eed-edsc-dev'
+                }]
+              }]
+            }
+          })
+
         nock(/cwic/)
           .get(/opensearch\/datasets/)
           .reply(200, openSearchOsddResponse, {
@@ -98,8 +173,7 @@ describe('handler', () => {
         const event = {
           body: JSON.stringify({
             params: {
-              echoCollectionId: 'C1597928934-NOAA_NCEI',
-              openSearchOsdd: 'https://cwic.wgiss.ceos.org/opensearch/datasets/C1597928934-NOAA_NCEI/osdd.xml?clientId=eed-edsc-dev'
+              echoCollectionId: 'C1597928934-NOAA_NCEI'
             }
           })
         }
