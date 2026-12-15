@@ -46,10 +46,6 @@
     &:hover {
       color: utils.$color__spacesuit-white;
       text-decoration: none;
-
-      &__info-bit--emph & {
-        color: utils.$color__spacesuit-white;
-      }
     }
   }
 }
