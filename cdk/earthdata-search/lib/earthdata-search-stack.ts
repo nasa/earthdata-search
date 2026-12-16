@@ -138,6 +138,7 @@ export class EarthdataSearchStack extends cdk.Stack {
       NLP_SEARCH_DISABLED_PARAMETER_NAME: nlpSearchDisabledParameterName,
       NLP_SHORT_NAME_FILE_BUCKET_NAME,
       NODE_ENV,
+      NODE_EXTRA_CA_CERTS: '/var/runtime/ca-cert.pem',
       NODE_OPTIONS: '--enable-source-maps',
       OBFUSCATION_SPIN,
       OBFUSCATION_SPIN_SHAPEFILES,

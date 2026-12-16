@@ -34,7 +34,7 @@ describe('getDbConnectionConfig', () => {
       database: 'test-db',
       port: 1234,
       ssl: {
-        rejectUnauthorized: false
+        rejectUnauthorized: true
       }
     })
   })
