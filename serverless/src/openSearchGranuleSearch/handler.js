@@ -54,6 +54,15 @@ const openSearchGranuleSearch = async (event) => {
 
   console.log(`Filtered parameters: ${Object.keys(obj)}`)
 
+  const buildErrorResponse = (statusCode, errors) => ({
+    isBase64Encoded: false,
+    statusCode,
+    headers: responseHeaders,
+    body: JSON.stringify({
+      errors
+    })
+  })
+
   let openSearchUrlResponse
 
   try {
@@ -71,12 +80,30 @@ const openSearchGranuleSearch = async (event) => {
       }
     })
 
-    const { body: collectionResultBody } = collectionResult
-    const { feed } = JSON.parse(collectionResultBody)
-    const { entry } = feed
-    const collectionMetadata = entry[0]
+    const { body: collectionResultBody, statusCode: collectionStatusCode } = collectionResult
+
+    // The doSearchRequest helper does not throw, it returns a parsed error response on failure
+    if (collectionStatusCode !== 200) {
+      const { errors = ['Unknown Error'] } = JSON.parse(collectionResultBody)
+
+      console.log(`Collection metadata request for ${echoCollectionId} failed with status ${collectionStatusCode}`)
+
+      return buildErrorResponse(collectionStatusCode, errors)
+    }
+
+    const { feed = {} } = JSON.parse(collectionResultBody)
+    const { entry = [] } = feed
+    const [collectionMetadata] = entry
+
+    if (!collectionMetadata) {
+      return buildErrorResponse(404, [`Collection ${echoCollectionId} not found`])
+    }
 
     const openSearchOsddUrl = getOpenSearchOsddLink(camelcaseKeys(collectionMetadata))
+
+    if (!openSearchOsddUrl) {
+      return buildErrorResponse(404, [`No OpenSearch OSDD found for collection ${echoCollectionId}`])
+    }
 
     openSearchUrlResponse = await getOpenSearchGranulesUrl(echoCollectionId, openSearchOsddUrl)
 
@@ -84,14 +111,7 @@ const openSearchGranuleSearch = async (event) => {
   } catch (error) {
     console.log('Error occurred while fetching OpenSearch granules URL:', error)
 
-    return {
-      isBase64Encoded: false,
-      statusCode: openSearchUrlResponse ? openSearchUrlResponse.statusCode : 500,
-      headers: responseHeaders,
-      body: JSON.stringify({
-        errors: [error.message]
-      })
-    }
+    return buildErrorResponse(500, [error.message])
   }
 
   if (openSearchUrlResponse.statusCode !== 200) {
@@ -99,17 +119,14 @@ const openSearchGranuleSearch = async (event) => {
 
     const parsedResponse = JSON.parse(jsonBody)
 
-    return {
-      isBase64Encoded: false,
-      statusCode: openSearchUrlResponse.statusCode,
-      headers: responseHeaders,
-      body: JSON.stringify({
-        errors: parsedResponse.errors
-      })
-    }
+    return buildErrorResponse(openSearchUrlResponse.statusCode, parsedResponse.errors)
   }
 
-  const { template } = openSearchUrlResponse.body
+  const { template } = openSearchUrlResponse.body || {}
+
+  if (!template) {
+    return buildErrorResponse(500, [`OpenSearch OSDD for collection ${echoCollectionId} does not contain a granule search template`])
+  }
 
   const renderedTemplate = renderOpenSearchTemplate(template, obj)
 
