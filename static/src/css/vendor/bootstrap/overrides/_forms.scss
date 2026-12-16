@@ -33,8 +33,7 @@
     color: utils.$color__spacesuit-white;
     border: 1px solid utils.$color__carbon--60;
 
-    &::placeholder,
-    &::placeholder-shown {
+    &::placeholder {
       color: utils.$color__carbon--60;
     }
 
@@ -43,8 +42,7 @@
       background-color: utils.$color__carbon--60;
       border: 1px solid utils.$color__carbon--90;
 
-      &::placeholder,
-      &::placeholder-shown {
+      &::placeholder {
         color: utils.$color__carbon--60;
       }
     }

@@ -8,10 +8,10 @@ import istanbul from 'vite-plugin-istanbul'
 import { imagetools } from 'vite-imagetools'
 import graphqlLoader from 'vite-plugin-graphql-loader'
 
-import availablePortals from './portals/availablePortals.json'
+import availablePortals from './portals/availablePortals.json' with { type: 'json' }
 
-import { getApplicationConfig } from './sharedUtils/config'
-import { preloadImagePlugin } from './vite_plugins/preloadImagePlugin'
+import { getApplicationConfig } from './sharedUtils/config.js'
+import { preloadImagePlugin } from './vite_plugins/preloadImagePlugin.ts'
 
 const {
   analytics,
@@ -78,8 +78,13 @@ export default defineConfig({
     preloadImagePlugin(),
     graphqlLoader()
   ],
+  dev: {
+    sourcemap: {
+      js: true,
+      css: true
+    }
+  },
   css: {
-    devSourcemap: true,
     preprocessorOptions: {
       scss: {
         silenceDeprecations: ['mixed-decls', 'color-functions', 'global-builtin', 'import']
@@ -89,28 +94,55 @@ export default defineConfig({
   resolve: {
     extensions: ['.js', '.jsx', '.ts', '.tsx'],
     alias: {
-      '~bootstrap': resolve(__dirname, 'node_modules/bootstrap'),
-      '~Fonts': resolve(__dirname, 'static/src/assets/fonts'),
-      '~Images': resolve(__dirname, 'static/src/assets/images'),
+      '~bootstrap': resolve(import.meta.dirname, 'node_modules/bootstrap'),
+      '~Fonts': resolve(import.meta.dirname, 'static/src/assets/fonts'),
+      '~Images': resolve(import.meta.dirname, 'static/src/assets/images'),
       lodash: 'lodash-es'
     }
   },
   build: {
     outDir: 'static/dist',
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        // These manual chunks are used to split the code into separate files
+        // These code splitting groups are used to split the code into separate files
         // to reduce the size of the main bundle and improve loading times
         // These libraries are some of the largest in the app and are rarely updated
         // so the browser can cache them to further improve loading times for returning users
-        manualChunks: {
-          ai: ['ai', '@ai-sdk/react'],
-          apollo: ['@apollo/client', 'graphql'],
-          edscUtils: ['@edsc/timeline', '@edsc/geo-utils'],
-          lodash: ['lodash-es'],
-          mapUtils: ['ol', 'proj4', '@turf/turf'],
-          moment: ['moment'],
-          react: ['react', 'react-dom', 'react-router']
+        // `lodash` and `moment` have a higher priority because they are shared dependencies of
+        // other groups, which would otherwise pull them into their own chunks
+        codeSplitting: {
+          groups: [
+            {
+              name: 'ai',
+              test: /[\\/]node_modules[\\/](ai|@ai-sdk[\\/]react)[\\/]/
+            },
+            {
+              name: 'apollo',
+              test: /[\\/]node_modules[\\/](@apollo[\\/]client|graphql)[\\/]/
+            },
+            {
+              name: 'edscUtils',
+              test: /[\\/]node_modules[\\/]@edsc[\\/](timeline|geo-utils)[\\/]/
+            },
+            {
+              name: 'lodash',
+              test: /[\\/]node_modules[\\/]lodash-es[\\/]/,
+              priority: 1
+            },
+            {
+              name: 'mapUtils',
+              test: /[\\/]node_modules[\\/](ol|proj4|@turf[\\/]turf)[\\/]/
+            },
+            {
+              name: 'moment',
+              test: /[\\/]node_modules[\\/]moment[\\/]/,
+              priority: 1
+            },
+            {
+              name: 'react',
+              test: /[\\/]node_modules[\\/](react|react-dom|react-router)[\\/]/
+            }
+          ]
         }
       }
     }
