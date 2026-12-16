@@ -32,7 +32,7 @@ export const getDbConnectionConfig = async () => {
       database: process.env.DB_NAME,
       port: process.env.DATABASE_PORT,
       ssl: {
-        rejectUnauthorized: false // Allows self-signed certificates used by RDS
+        rejectUnauthorized: true
       }
     }
   }
