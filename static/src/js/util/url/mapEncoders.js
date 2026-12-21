@@ -42,7 +42,9 @@ export const encodeMap = (map, mapPreferences) => {
   if (base?.landWaterMap) encodedBase = mapLayers.landWaterMap
 
   const encodedOverlays = []
-  if (overlays?.bordersRoads) encodedOverlays.push(mapLayers.bordersRoads)
+  if (overlays?.internationalBoundaries) encodedOverlays.push(mapLayers.internationalBoundaries)
+  if (overlays?.administrativeBoundaries) encodedOverlays.push(mapLayers.administrativeBoundaries)
+  if (overlays?.roads) encodedOverlays.push(mapLayers.roads)
   if (overlays?.coastlines) encodedOverlays.push(mapLayers.coastlines)
   if (overlays?.placeLabels) encodedOverlays.push(mapLayers.placeLabels)
 
@@ -61,7 +63,7 @@ export const encodeMap = (map, mapPreferences) => {
     base: mapLayers.worldImagery,
     lat: 0,
     long: 0,
-    overlays: [mapLayers.bordersRoads, mapLayers.placeLabels].join(','),
+    overlays: [mapLayers.internationalBoundaries, mapLayers.placeLabels].join(','),
     projection: 'EPSG:4326',
     rotation: 0,
     zoom: 3
@@ -174,7 +176,9 @@ export const decodeMap = (params) => {
   // If a overlay layers are set, convert the value to the format the state expects
   if (overlaysParam) {
     decodedOverlays = {
-      bordersRoads: overlaysParam.split(',').indexOf(mapLayers.bordersRoads) !== -1,
+      internationalBoundaries: overlaysParam.split(',').indexOf(mapLayers.internationalBoundaries) !== -1,
+      administrativeBoundaries: overlaysParam.split(',').indexOf(mapLayers.administrativeBoundaries) !== -1,
+      roads: overlaysParam.split(',').indexOf(mapLayers.roads) !== -1,
       coastlines: overlaysParam.split(',').indexOf(mapLayers.coastlines) !== -1,
       placeLabels: overlaysParam.split(',').indexOf(mapLayers.placeLabels) !== -1
     }

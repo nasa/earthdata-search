@@ -13,7 +13,7 @@ export const sitePreferences = {
     longitude: -95,
     projection: 'epsg4326',
     overlayLayers: [
-      'bordersRoads',
+      'internationalBoundaries',
       'placeLabels'
     ],
     rotation: 0

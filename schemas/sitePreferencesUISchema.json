@@ -91,6 +91,8 @@
       "ui:field": "multiSelect",
       "ui:enumNames": [
         "International Boundaries",
+        "Administrative Boundaries",
+        "Roads",
         "Coastlines",
         "Place Labels"
       ]

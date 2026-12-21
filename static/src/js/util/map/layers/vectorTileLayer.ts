@@ -71,16 +71,20 @@ const vectorTileLayer = async ({
     zIndex
   })
 
-  await applyStyle(layer, style, {
-    resolutions: layer?.getSource()?.getTileGrid()?.getResolutions() || [],
-    transformRequest(tileUrl: string, resourceType: string) {
-      if (resourceType === 'Tile') {
-        return new Request(tileUrl.replace('/VectorTileServer', '/VectorTileServer/'))
-      }
+  try {
+    await applyStyle(layer, style, {
+      resolutions: layer?.getSource()?.getTileGrid()?.getResolutions() || [],
+      transformRequest(tileUrl: string, resourceType: string) {
+        if (resourceType === 'Tile') {
+          return new Request(tileUrl.replace('/VectorTileServer', '/VectorTileServer/'))
+        }
 
-      return new Request(tileUrl)
-    }
-  })
+        return new Request(tileUrl)
+      }
+    })
+  } catch (error) {
+    console.error('Error applying style to vector tile layer:', error)
+  }
 
   return layer
 }

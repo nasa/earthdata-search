@@ -19,7 +19,7 @@ describe('url#decodeUrlParams', () => {
       latitude: 0,
       longitude: 0,
       overlays: {
-        bordersRoads: true,
+        internationalBoundaries: true,
         coastlines: false,
         placeLabels: true
       },

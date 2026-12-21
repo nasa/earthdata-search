@@ -23,7 +23,7 @@ const setup = setupTest({
           longitude: 0,
           projection: 'epsg4326',
           baseLayer: 'worldImagery',
-          overlayLayers: ['bordersRoads', 'placeLabels'],
+          overlayLayers: ['internationalBoundaries', 'placeLabels'],
           rotation: 0
         }
       }

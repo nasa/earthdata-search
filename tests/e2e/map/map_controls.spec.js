@@ -472,7 +472,65 @@ test.describe('Map: Control interactions', () => {
         await responsePromise
 
         // Verify URL is updated with the correct overlay parameter
-        await expect(page).toHaveURL('search?overlays=bordersRoads')
+        await expect(page).toHaveURL('search?overlays=internationalBoundaries')
+      })
+    })
+
+    test.describe('When changing the Administrative Boundaries overlay layer', () => {
+      test('updates the URL with the new map parameter', async ({ page }) => {
+        await interceptUnauthenticatedCollections({
+          page,
+          body: commonBody,
+          headers: commonHeaders
+        })
+
+        const worldImageryPromise = page.waitForResponse(/World_Imagery\/MapServer\/tile\/2/)
+
+        // Visit with no overlays loaded
+        await page.goto('/search?overlays=false')
+
+        await worldImageryPromise
+
+        // Look for the layer switcher button by its aria-label
+        await page.getByRole('button', { name: 'Show map options' }).click({ force: true })
+
+        // Wait for the panel to become visible
+        await page.waitForSelector('.layer-switcher-control--visible')
+
+        // Click the checkbox for Administrative Boundaries by its label
+        await page.getByLabel('Administrative Boundaries *').click()
+
+        // Verify URL is updated with the correct overlay parameter
+        await expect(page).toHaveURL('search?overlays=administrativeBoundaries')
+      })
+    })
+
+    test.describe('When changing the Roads overlay layer', () => {
+      test('updates the URL with the new map parameter', async ({ page }) => {
+        await interceptUnauthenticatedCollections({
+          page,
+          body: commonBody,
+          headers: commonHeaders
+        })
+
+        const worldImageryPromise = page.waitForResponse(/World_Imagery\/MapServer\/tile\/2/)
+
+        // Visit with no overlays loaded
+        await page.goto('/search?overlays=false')
+
+        await worldImageryPromise
+
+        // Look for the layer switcher button by its aria-label
+        await page.getByRole('button', { name: 'Show map options' }).click({ force: true })
+
+        // Wait for the panel to become visible
+        await page.waitForSelector('.layer-switcher-control--visible')
+
+        // Click the checkbox for Roads by its label
+        await page.getByLabel('Roads *').click()
+
+        // Verify URL is updated with the correct overlay parameter
+        await expect(page).toHaveURL('search?overlays=roads')
       })
     })
 

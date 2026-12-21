@@ -39,7 +39,7 @@ export const decodeDeprecatedMapParam = (param) => {
   let decodedOverlaysFromMParam
   if (overlaysFromMParam) {
     decodedOverlaysFromMParam = {
-      bordersRoads: overlaysFromMParam.split(',').indexOf('0') !== -1,
+      internationalBoundaries: overlaysFromMParam.split(',').indexOf('0') !== -1,
       coastlines: overlaysFromMParam.split(',').indexOf('1') !== -1,
       placeLabels: overlaysFromMParam.split(',').indexOf('2') !== -1
     }

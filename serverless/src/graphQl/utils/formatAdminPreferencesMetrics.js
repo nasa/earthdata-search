@@ -39,7 +39,7 @@ const formatAdminPreferencesMetrics = (data) => {
       latitude = 'not set (0)',
       longitude = 'not set (0)',
       projection = `not set (${projectionCodes.geographic})`,
-      overlayLayers = [`not set (${mapLayers.bordersRoads} & ${mapLayers.placeLabels})`],
+      overlayLayers = [`not set (${mapLayers.internationalBoundaries} & ${mapLayers.placeLabels})`],
       baseLayer = `not set (${mapLayers.worldImagery})`
     } = mapView
 

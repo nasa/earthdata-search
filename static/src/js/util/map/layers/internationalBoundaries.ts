@@ -17,7 +17,7 @@ import { crsProjections } from '../crs'
  * @param {String} params.projectionCode The projection code for the layer
  * @param {String} params.visible The visibility flag for the layer
  */
-const bordersRoads = ({
+const internationalBoundaries = ({
   projectionCode,
   visible
 }: {
@@ -61,7 +61,7 @@ const bordersRoads = ({
   })
 
   const layer = new VectorTileLayer({
-    className: 'borders-roads-layer',
+    className: 'international-boundaries-layer',
     source: tileSource,
     renderMode: 'vector',
     visible
@@ -72,4 +72,4 @@ const bordersRoads = ({
   return layer
 }
 
-export default bordersRoads
+export default internationalBoundaries

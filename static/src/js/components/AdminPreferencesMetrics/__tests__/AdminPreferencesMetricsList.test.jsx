@@ -116,7 +116,7 @@ const setup = setupTest({
                 count: '2'
               },
               {
-                value: 'bordersRoads',
+                value: 'internationalBoundaries',
                 percentage: '33.3',
                 count: '1'
               }
@@ -248,7 +248,7 @@ describe('AdminPreferencesMetricsList component', () => {
     expect(within(tables[7]).getAllByRole('cell')).toHaveLength(2)
     expect(within(tables[7]).getAllByRole('columnheader')[0]).toHaveTextContent('referenceFeatures')
     expect(within(tables[7]).getAllByRole('cell')[0]).toHaveTextContent('2 (66.7%)')
-    expect(within(tables[7]).getAllByRole('columnheader')[1]).toHaveTextContent('bordersRoads')
+    expect(within(tables[7]).getAllByRole('columnheader')[1]).toHaveTextContent('internationalBoundaries')
     expect(within(tables[7]).getAllByRole('cell')[1]).toHaveTextContent('1 (33.3%)')
 
     expect(tableHeadings[8]).toHaveTextContent('Top Panel State Values')

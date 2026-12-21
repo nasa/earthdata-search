@@ -195,7 +195,9 @@ describe('createUserSlice', () => {
           latitude: 39.5,
           longitude: -98.35,
           overlays: {
-            bordersRoads: false,
+            internationalBoundaries: false,
+            administrativeBoundaries: false,
+            roads: false,
             coastlines: true,
             placeLabels: false
           },
@@ -218,7 +220,9 @@ describe('createUserSlice', () => {
               landWaterMap: false
             },
             overlays: {
-              bordersRoads: false,
+              internationalBoundaries: false,
+              administrativeBoundaries: false,
+              roads: false,
               coastlines: false,
               placeLabels: false
             },

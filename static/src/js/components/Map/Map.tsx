@@ -66,23 +66,25 @@ import {
   unhighlightShapefile
 } from '../../util/map/interactions/highlightShapefile'
 import { spatialSearchMarkerDrawingStyle } from '../../util/map/styles'
+import administrativeBoundaries from '../../util/map/layers/administrativeBoundaries'
 import boundingBoxGeometryFunction from '../../util/map/geometryFunctions/boundingBoxGeometryFunction'
 import circleGeometryFunction from '../../util/map/geometryFunctions/circleGeometryFunction'
+import coastlines from '../../util/map/layers/coastlines'
 import drawFocusedGranule from '../../util/map/drawFocusedGranule'
 import drawGranuleBackgroundsAndImagery from '../../util/map/drawGranuleBackgroundsAndImagery'
 import drawGranuleOutlines from '../../util/map/drawGranuleOutlines'
 import drawShapefile from '../../util/map/drawShapefile'
 import drawSpatialSearch from '../../util/map/drawSpatialSearch'
 import handleDrawEnd from '../../util/map/interactions/handleDrawEnd'
+import internationalBoundaries from '../../util/map/layers/internationalBoundaries'
 import labelsLayer from '../../util/map/layers/placeLabels'
+import landWaterMap from '../../util/map/layers/landWaterMap'
 import onClickMap from '../../util/map/interactions/onClickMap'
 import onClickShapefile from '../../util/map/interactions/onClickShapefile'
 import projectionCodes from '../../constants/projectionCodes'
-import worldImagery from '../../util/map/layers/worldImagery'
-import bordersRoads from '../../util/map/layers/bordersRoads'
-import coastlines from '../../util/map/layers/coastlines'
+import roads from '../../util/map/layers/roads'
 import trueColor from '../../util/map/layers/trueColor'
-import landWaterMap from '../../util/map/layers/landWaterMap'
+import worldImagery from '../../util/map/layers/worldImagery'
 import {
   createEmptyPerformanceWindow,
   recordInteractionFrames,
@@ -198,7 +200,9 @@ const baseLayers: Record<string, TileLayer | VectorTileLayer | null> = {
 }
 
 const overlayLayers: Record<string, TileLayer | VectorTileLayer | null> = {
-  [mapLayers.bordersRoads]: null,
+  [mapLayers.internationalBoundaries]: null,
+  [mapLayers.administrativeBoundaries]: null,
+  [mapLayers.roads]: null,
   [mapLayers.coastlines]: null,
   [mapLayers.placeLabels]: null
 }
@@ -349,8 +353,12 @@ interface MapProps {
   onUpdateShapefile: ShapefileSlice['shapefile']['updateShapefile']
   /** The overlays of the map */
   overlays: {
-    /** Is the borders and roads overlay applied */
-    bordersRoads: boolean
+    /** Is the international boundaries overlay applied */
+    internationalBoundaries: boolean
+    /** Is the administrative boundaries overlay applied */
+    administrativeBoundaries: boolean
+    /** Is the roads overlay applied */
+    roads: boolean
     /** Is the coastlines overlay applied */
     coastlines: boolean
     /** Is the place labels overlay applied */
@@ -871,10 +879,19 @@ const Map: React.FC<MapProps> = ({
         visible: base.landWaterMap
       })
 
-      // Build the bordersRoads Layer
-      const bordersRoadsLayer = bordersRoads({
+      const internationalBoundariesLayer = internationalBoundaries({
         projectionCode,
-        visible: overlays.bordersRoads
+        visible: overlays.internationalBoundaries
+      })
+
+      const administrativeBoundariesLayer = await administrativeBoundaries({
+        projectionCode,
+        visible: overlays.administrativeBoundaries
+      })
+
+      const roadsLayer = await roads({
+        projectionCode,
+        visible: overlays.roads
       })
 
       // Build the coastlines Layer
@@ -893,7 +910,9 @@ const Map: React.FC<MapProps> = ({
       baseLayers[mapLayers.trueColor] = trueColorLayer
       baseLayers[mapLayers.landWaterMap] = landWaterMapLayer
 
-      overlayLayers[mapLayers.bordersRoads] = bordersRoadsLayer
+      overlayLayers[mapLayers.internationalBoundaries] = internationalBoundariesLayer
+      overlayLayers[mapLayers.administrativeBoundaries] = administrativeBoundariesLayer
+      overlayLayers[mapLayers.roads] = roadsLayer
       overlayLayers[mapLayers.coastlines] = coastlinesLayer
       overlayLayers[mapLayers.placeLabels] = placeLabelsLayer
 

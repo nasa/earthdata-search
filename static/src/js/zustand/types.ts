@@ -394,8 +394,12 @@ export type MapView = {
   longitude: number
   /** The overlays of the map */
   overlays: {
-    /** Is the borders and roads overlay applied */
-    bordersRoads: boolean
+    /** Is the international boundaries overlay applied */
+    internationalBoundaries: boolean
+    /** Is the administrative boundaries overlay applied */
+    administrativeBoundaries: boolean
+    /** Is the roads overlay applied */
+    roads: boolean
     /** Is the coastlines overlay applied */
     coastlines: boolean
     /** Is the place labels overlay applied */
@@ -1157,7 +1161,7 @@ export type ListView = 'default' | 'list' | 'table'
 export type CollectionSort = 'default' | '-score' | '-usage_score' | '-create-data-date' | 'start_date' | '-ongoing'
 export type GranuleSort = 'default' | '-start_date' | 'start_date' | '-end_date' | 'end_date'
 export type BaseLayer = 'worldImagery' | 'trueColor' | 'landWaterMap'
-export type OverlayLayer = 'bordersRoads' | 'coastlines' | 'placeLabels'
+export type OverlayLayer = 'internationalBoundaries' | 'administrativeBoundaries' | 'roads' | 'coastlines' | 'placeLabels'
 
 export type PreferencesData = {
   /** The state of the panels */

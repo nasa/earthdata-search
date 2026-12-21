@@ -91,13 +91,15 @@ describe('decodes overlays correctly', () => {
       ...emptyDecodedResult,
       mapView: {
         overlays: {
+          internationalBoundaries: true,
+          administrativeBoundaries: false,
+          roads: false,
           coastlines: true,
-          bordersRoads: true,
           placeLabels: false
         }
       }
     }
-    expect(decodeUrlParams('?overlays=bordersRoads%2Ccoastlines')).toEqual(expectedResult)
+    expect(decodeUrlParams('?overlays=internationalBoundaries%2Ccoastlines')).toEqual(expectedResult)
   })
 
   test('when the result is invalid', () => {
@@ -105,8 +107,10 @@ describe('decodes overlays correctly', () => {
       ...emptyDecodedResult,
       mapView: {
         overlays: {
+          internationalBoundaries: false,
+          administrativeBoundaries: false,
+          roads: false,
           coastlines: false,
-          bordersRoads: false,
           placeLabels: false
         }
       }
@@ -191,7 +195,7 @@ describe('url#encodeUrlQuery', () => {
         latitude: 0,
         longitude: 0,
         overlays: {
-          bordersRoads: true,
+          internationalBoundaries: true,
           coastlines: false,
           placeLabels: true
         },
@@ -218,7 +222,7 @@ describe('url#encodeUrlQuery', () => {
           latitude: 10,
           longitude: 15,
           overlays: {
-            bordersRoads: true,
+            internationalBoundaries: true,
             coastlines: false,
             placeLabels: false
           },
@@ -226,7 +230,7 @@ describe('url#encodeUrlQuery', () => {
           zoom: 0
         }
       }
-      expect(encodeUrlQuery(props)).toEqual('/path/here?base=landWaterMap&lat=10&long=15&overlays=bordersRoads&zoom=0')
+      expect(encodeUrlQuery(props)).toEqual('/path/here?base=landWaterMap&lat=10&long=15&overlays=internationalBoundaries&zoom=0')
     })
 
     test('encodes map correctly when map preferences exist', () => {
@@ -242,7 +246,7 @@ describe('url#encodeUrlQuery', () => {
           latitude: 10,
           longitude: 15,
           overlays: {
-            bordersRoads: true,
+            internationalBoundaries: true,
             coastlines: false,
             placeLabels: false
           },
@@ -254,7 +258,7 @@ describe('url#encodeUrlQuery', () => {
           latitude: 39,
           longitude: -95,
           overlayLayers: [
-            mapLayers.bordersRoads,
+            mapLayers.internationalBoundaries,
             mapLayers.placeLabels
           ],
           projection: projectionCodes.geographic,
@@ -262,7 +266,7 @@ describe('url#encodeUrlQuery', () => {
           zoom: 4
         }
       }
-      expect(encodeUrlQuery(props)).toEqual('/path/here?base=landWaterMap&lat=10&long=15&overlays=bordersRoads&rotation=0&zoom=0')
+      expect(encodeUrlQuery(props)).toEqual('/path/here?base=landWaterMap&lat=10&long=15&overlays=internationalBoundaries&rotation=0&zoom=0')
     })
 
     test('does not encode the map when it matches the map preferences', () => {
@@ -278,7 +282,7 @@ describe('url#encodeUrlQuery', () => {
           latitude: 39,
           longitude: -95,
           overlays: {
-            bordersRoads: true,
+            internationalBoundaries: true,
             coastlines: false,
             placeLabels: false
           },
@@ -290,7 +294,7 @@ describe('url#encodeUrlQuery', () => {
           latitude: 39,
           longitude: -95,
           overlayLayers: [
-            mapLayers.bordersRoads
+            mapLayers.internationalBoundaries
           ],
           projection: projectionCodes.geographic,
           rotation: 1,
