@@ -45,13 +45,14 @@ exports.down = async (pgm) => {
   `)
 
   // Delete any references to administrativeBoundaries or roads in the overlayLayers array
+  // If the resulting array would be empty, be sure to leave an empty array instead of null
   await pgm.db.query(`
     UPDATE users
     SET site_preferences = jsonb_set(
       site_preferences,
       '{mapView,overlayLayers}',
       (
-        SELECT jsonb_agg(value)
+        SELECT COALESCE(jsonb_agg(value), '[]'::jsonb)
         FROM jsonb_array_elements_text(site_preferences->'mapView'->'overlayLayers') AS value
         WHERE value NOT IN ('administrativeBoundaries', 'roads')
       ),
