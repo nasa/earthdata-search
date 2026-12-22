@@ -175,12 +175,14 @@ export const decodeMap = (params) => {
 
   // If a overlay layers are set, convert the value to the format the state expects
   if (overlaysParam) {
+    const overlayValues = overlaysParam.split(',')
     decodedOverlays = {
-      internationalBoundaries: overlaysParam.split(',').indexOf(mapLayers.internationalBoundaries) !== -1,
-      administrativeBoundaries: overlaysParam.split(',').indexOf(mapLayers.administrativeBoundaries) !== -1,
-      roads: overlaysParam.split(',').indexOf(mapLayers.roads) !== -1,
-      coastlines: overlaysParam.split(',').indexOf(mapLayers.coastlines) !== -1,
-      placeLabels: overlaysParam.split(',').indexOf(mapLayers.placeLabels) !== -1
+      internationalBoundaries: overlayValues.includes(mapLayers.internationalBoundaries)
+        || overlayValues.includes('bordersRoads'),
+      administrativeBoundaries: overlayValues.includes(mapLayers.administrativeBoundaries),
+      roads: overlayValues.includes(mapLayers.roads),
+      coastlines: overlayValues.includes(mapLayers.coastlines),
+      placeLabels: overlayValues.includes(mapLayers.placeLabels)
     }
   }
 

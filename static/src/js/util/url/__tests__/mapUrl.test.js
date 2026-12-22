@@ -102,6 +102,22 @@ describe('decodes overlays correctly', () => {
     expect(decodeUrlParams('?overlays=internationalBoundaries%2Ccoastlines')).toEqual(expectedResult)
   })
 
+  test('decodes bordersRoads correctly', () => {
+    const expectedResult = {
+      ...emptyDecodedResult,
+      mapView: {
+        overlays: {
+          internationalBoundaries: true,
+          administrativeBoundaries: false,
+          roads: false,
+          coastlines: false,
+          placeLabels: false
+        }
+      }
+    }
+    expect(decodeUrlParams('?overlays=bordersRoads')).toEqual(expectedResult)
+  })
+
   test('when the result is invalid', () => {
     const expectedResult = {
       ...emptyDecodedResult,

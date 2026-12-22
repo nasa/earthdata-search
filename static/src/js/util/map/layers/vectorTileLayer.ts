@@ -84,6 +84,9 @@ const vectorTileLayer = async ({
     })
   } catch (error) {
     console.error('Error applying style to vector tile layer:', error)
+
+    // Return null if there was an error applying the style to prevent the unstyled layer from being added to the map
+    return null
   }
 
   return layer

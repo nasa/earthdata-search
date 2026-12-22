@@ -128,6 +128,11 @@ const createUserSlice: ImmerStateCreator<UserSlice> = (set, get) => ({
             if (Object.prototype.hasOwnProperty.call(overlays, layer)) {
               (overlays as Record<string, boolean>)[layer] = true
             }
+
+            // Update the internationalBoundaries overlay if the 'bordersRoads' layer is present
+            if (layer === 'bordersRoads') {
+              (overlays as Record<string, boolean>).internationalBoundaries = true
+            }
           })
 
           setMapView({

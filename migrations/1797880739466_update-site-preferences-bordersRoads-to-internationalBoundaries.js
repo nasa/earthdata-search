@@ -43,4 +43,20 @@ exports.down = async (pgm) => {
     )
     WHERE site_preferences->'mapView'->'overlayLayers' @> '"internationalBoundaries"';
   `)
+
+  // Delete any references to administrativeBoundaries or roads in the overlayLayers array
+  await pgm.db.query(`
+    UPDATE users
+    SET site_preferences = jsonb_set(
+      site_preferences,
+      '{mapView,overlayLayers}',
+      (
+        SELECT jsonb_agg(value)
+        FROM jsonb_array_elements_text(site_preferences->'mapView'->'overlayLayers') AS value
+        WHERE value NOT IN ('administrativeBoundaries', 'roads')
+      ),
+      false
+    )
+    WHERE site_preferences->'mapView'->'overlayLayers' ?| array['administrativeBoundaries', 'roads'];
+  `)
 }
