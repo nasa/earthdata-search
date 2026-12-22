@@ -43,6 +43,8 @@ export const getTileGrid = (projectionCode: ProjectionCode, resolution: string):
 
   if (projectionCode === projectionCodes.geographic) {
     return new WMTSTileGrid({
+      // Without an extent, tiles outside of the world are requested and GIBS returns a 400 for them
+      extent: [-180, -90, 180, 90],
       origin: [-180, 90],
       // Starting value of 0.5625 is found here
       // https://github.com/nasa-gibs/gibs-web-examples/blob/main/examples/openlayers/geographic-epsg4326.js
@@ -57,6 +59,7 @@ export const getTileGrid = (projectionCode: ProjectionCode, resolution: string):
       // Origin and resolution values found here
       // https://github.com/nasa-gibs/gibs-web-examples/blob/main/examples/openlayers/arctic-epsg3413.js
       // https://github.com/nasa-gibs/gibs-web-examples/blob/main/examples/openlayers/antarctic-epsg3031.js
+      extent: [-4194304, -4194304, 4194304, 4194304],
       origin: [-4194304, 4194304],
       resolutions: Array.from({ length: resolutionLength }, (v, k) => 8192.0 / 2 ** k),
       matrixIds: Array.from({ length: resolutionLength }, (v, k) => k.toString()),
