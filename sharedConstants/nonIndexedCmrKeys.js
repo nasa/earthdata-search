@@ -38,6 +38,7 @@ export const collectionRequestNonIndexedCmrKeys = [
 ]
 
 export const granuleRequestNonIndexedCmrKeys = [
+  'attribute',
   'bounding_box',
   'circle',
   'concept_id',

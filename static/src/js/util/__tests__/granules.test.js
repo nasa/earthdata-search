@@ -192,4 +192,67 @@ describe('#buildGranuleSearchParams', () => {
       project: ['ABoVE', 'BioSCape']
     }))
   })
+
+  describe('when a tiling system is selected', () => {
+    test('searches MODIS Tile SIN by the tile attribute', () => {
+      const preparedParams = prepareGranuleParams({}, {
+        granuleTemporal: {},
+        gridCoords: '20,05 21,6',
+        overrideTemporal: {},
+        readableGranuleName: 'mockId',
+        tilingSystem: 'MODIS Tile SIN'
+      })
+
+      const params = buildGranuleSearchParams(preparedParams)
+
+      expect(params).toEqual(expect.objectContaining({
+        attribute: ['int,TileID,51020005', 'int,TileID,51021006'],
+        options: {
+          attribute: { or: true },
+          readableGranuleName: { pattern: true }
+        },
+        twoDCoordinateSystem: {}
+      }))
+    })
+
+    test('does not drop the filter when the MODIS Tile SIN coordinates are not valid', () => {
+      const preparedParams = prepareGranuleParams({}, {
+        granuleTemporal: {},
+        gridCoords: '99,99',
+        overrideTemporal: {},
+        tilingSystem: 'MODIS Tile SIN'
+      })
+
+      const params = buildGranuleSearchParams(preparedParams)
+
+      expect(params).toEqual(expect.objectContaining({
+        attribute: undefined,
+        options: {},
+        twoDCoordinateSystem: {
+          coordinates: '99-99:99-99',
+          name: 'MODIS Tile SIN'
+        }
+      }))
+    })
+
+    test('searches other tiling systems by twoDCoordinateSystem', () => {
+      const preparedParams = prepareGranuleParams({}, {
+        granuleTemporal: {},
+        gridCoords: '20,5',
+        overrideTemporal: {},
+        tilingSystem: 'MISR'
+      })
+
+      const params = buildGranuleSearchParams(preparedParams)
+
+      expect(params).toEqual(expect.objectContaining({
+        attribute: undefined,
+        options: {},
+        twoDCoordinateSystem: {
+          coordinates: '20-20:5-5',
+          name: 'MISR'
+        }
+      }))
+    })
+  })
 })

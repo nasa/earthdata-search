@@ -1,4 +1,5 @@
 export const humanizedQueryKeysMap = {
+  attribute: 'Additional Attributes',
   boundingBox: 'Bounding Box',
   browseOnly: 'Browse Only',
   circle: 'Circle',

@@ -1,5 +1,6 @@
 import { convertSize } from './project'
 import { encodeGridCoords } from './url/gridEncoders'
+import { getModisSinTileAttributes } from './grid'
 import { encodeTemporal } from './url/temporalEncoders'
 import { getApplicationConfig, getEarthdataConfig } from '../../../../sharedUtils/config'
 import { withSelectedRegion } from './withSelectedRegion'
@@ -331,7 +332,28 @@ export const buildGranuleSearchParams = (params) => {
     if (gridCoords) twoDCoordinateSystem.coordinates = gridCoords
   }
 
+  // MODIS Tile SIN granules can't be found with `twoDCoordinateSystem`, search by their tile attribute instead.
+  // If the coordinates aren't valid tiles, the `twoDCoordinateSystem` search is kept and no granules are returned.
+  let attribute
+  let granuleOptions = options
+
+  if (tilingSystem === 'MODIS Tile SIN') {
+    const tileAttributes = getModisSinTileAttributes(gridCoords)
+
+    if (tileAttributes.length > 0) {
+      attribute = tileAttributes
+      twoDCoordinateSystem = {}
+
+      // Return granules that match any of the tiles, CMR defaults to matching all of them
+      granuleOptions = {
+        ...options,
+        attribute: { or: true }
+      }
+    }
+  }
+
   const granuleParams = {
+    attribute,
     boundingBox,
     circle,
     conceptId,
@@ -345,7 +367,7 @@ export const buildGranuleSearchParams = (params) => {
     line,
     onlineOnly,
     openSearchOsdd,
-    options,
+    options: granuleOptions,
     orbitNumber,
     pageNum,
     pageSize: defaultCmrPageSize,
