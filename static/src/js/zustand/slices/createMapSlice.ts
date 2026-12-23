@@ -12,7 +12,9 @@ export const initialMapView = {
   latitude: 0,
   longitude: 0,
   overlays: {
-    bordersRoads: true,
+    internationalBoundaries: true,
+    administrativeBoundaries: false,
+    roads: false,
     coastlines: false,
     placeLabels: true
   },

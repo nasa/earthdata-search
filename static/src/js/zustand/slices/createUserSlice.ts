@@ -33,7 +33,7 @@ export const initialSitePreferences: PreferencesData = {
     longitude: 0,
     projection: projectionCodes.geographic,
     overlayLayers: [
-      mapLayers.bordersRoads as OverlayLayer,
+      mapLayers.internationalBoundaries as OverlayLayer,
       mapLayers.placeLabels as OverlayLayer
     ],
     rotation: 0
@@ -117,7 +117,9 @@ const createUserSlice: ImmerStateCreator<UserSlice> = (set, get) => ({
           }
 
           const overlays = {
-            bordersRoads: false,
+            internationalBoundaries: false,
+            administrativeBoundaries: false,
+            roads: false,
             coastlines: false,
             placeLabels: false
           }
@@ -125,6 +127,11 @@ const createUserSlice: ImmerStateCreator<UserSlice> = (set, get) => ({
           overlayLayers.forEach((layer: string) => {
             if (Object.prototype.hasOwnProperty.call(overlays, layer)) {
               (overlays as Record<string, boolean>)[layer] = true
+            }
+
+            // Update the internationalBoundaries overlay if the 'bordersRoads' layer is present
+            if (layer === 'bordersRoads') {
+              (overlays as Record<string, boolean>).internationalBoundaries = true
             }
           })
 

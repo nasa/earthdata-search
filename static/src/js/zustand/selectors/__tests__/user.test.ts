@@ -76,7 +76,7 @@ describe('getSitePreferences', () => {
         longitude: 0,
         projection: projectionCodes.geographic,
         baseLayer: mapLayers.worldImagery,
-        overlayLayers: [mapLayers.bordersRoads, mapLayers.placeLabels],
+        overlayLayers: [mapLayers.internationalBoundaries, mapLayers.placeLabels],
         rotation: 0
       }
     })
@@ -92,7 +92,7 @@ describe('getMapPreferences', () => {
         longitude: -98.35,
         projection: projectionCodes.geographic,
         baseLayer: mapLayers.worldImagery,
-        overlayLayers: [mapLayers.bordersRoads],
+        overlayLayers: [mapLayers.internationalBoundaries],
         rotation: 0
       } as PreferencesData['mapView']
     })
@@ -103,7 +103,7 @@ describe('getMapPreferences', () => {
       longitude: -98.35,
       projection: projectionCodes.geographic,
       baseLayer: mapLayers.worldImagery,
-      overlayLayers: [mapLayers.bordersRoads],
+      overlayLayers: [mapLayers.internationalBoundaries],
       rotation: 0
     })
   })

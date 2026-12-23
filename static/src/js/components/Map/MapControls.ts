@@ -43,8 +43,12 @@ type MapControlsOptions =
       trueColor: string
       /** The land water map layer */
       landWaterMap: string
-      /** The borders and roads layer */
-      bordersRoads: string
+      /** The international boundaries layer */
+      internationalBoundaries: string
+      /** The administrative boundaries layer */
+      administrativeBoundaries: string
+      /** The roads layer */
+      roads: string
       /** The coastlines layer */
       coastlines: string
       /** The place labels layer */
@@ -52,8 +56,12 @@ type MapControlsOptions =
     }
     /** The overlay layers */
     overlays: {
-      /** Is the borders and roads overlay applied */
-      bordersRoads: boolean
+      /** Is the international boundaries overlay applied */
+      internationalBoundaries: boolean
+      /** Is the administrative boundaries overlay applied */
+      administrativeBoundaries: boolean
+      /** Is the roads overlay applied */
+      roads: boolean
       /** Is the coastlines overlay applied */
       coastlines: boolean
       /** Is the place labels overlay applied */
@@ -149,9 +157,17 @@ class MapControls extends Control {
         id: mapLayers.landWaterMap,
         label: 'Land / Water Map *'
       }, {
-        checked: overlays.bordersRoads,
-        id: mapLayers.bordersRoads,
+        checked: overlays.internationalBoundaries,
+        id: mapLayers.internationalBoundaries,
         label: 'International Boundaries'
+      }, {
+        checked: overlays.administrativeBoundaries,
+        id: mapLayers.administrativeBoundaries,
+        label: 'Administrative Boundaries *'
+      }, {
+        checked: overlays.roads,
+        id: mapLayers.roads,
+        label: 'Roads *'
       }, {
         checked: overlays.coastlines,
         id: mapLayers.coastlines,

@@ -11,7 +11,7 @@ const defaultAdminPreferencesMetricsResponse = [
         baseLayer: mapLayers.worldImagery,
         longitude: 0,
         projection: projectionCodes.geographic,
-        overlayLayers: [mapLayers.bordersRoads, mapLayers.placeLabels]
+        overlayLayers: [mapLayers.internationalBoundaries, mapLayers.placeLabels]
       },
       panelState: 'open',
       granuleSort: 'start_date',
@@ -28,7 +28,7 @@ const defaultAdminPreferencesMetricsResponse = [
         baseLayer: mapLayers.worldImagery,
         longitude: 0,
         projection: projectionCodes.geographic,
-        overlayLayers: [mapLayers.bordersRoads, mapLayers.placeLabels]
+        overlayLayers: [mapLayers.internationalBoundaries, mapLayers.placeLabels]
       },
       panelState: 'open',
       granuleSort: '-start_date',
@@ -45,7 +45,7 @@ const defaultAdminPreferencesMetricsResponse = [
         baseLayer: mapLayers.worldImagery,
         longitude: 0,
         projection: projectionCodes.geographic,
-        overlayLayers: [mapLayers.bordersRoads, mapLayers.placeLabels]
+        overlayLayers: [mapLayers.internationalBoundaries, mapLayers.placeLabels]
       },
       panelState: 'open',
       granuleSort: '-start_date',
@@ -62,7 +62,7 @@ const defaultAdminPreferencesMetricsResponse = [
         baseLayer: mapLayers.worldImagery,
         longitude: 0,
         projection: projectionCodes.geographic,
-        overlayLayers: [mapLayers.bordersRoads, mapLayers.placeLabels]
+        overlayLayers: [mapLayers.internationalBoundaries, mapLayers.placeLabels]
       },
       panelState: 'open',
       granuleSort: '-start_date',
@@ -79,7 +79,7 @@ const defaultAdminPreferencesMetricsResponse = [
         baseLayer: mapLayers.worldImagery,
         longitude: 0,
         projection: projectionCodes.geographic,
-        overlayLayers: [mapLayers.bordersRoads, mapLayers.placeLabels]
+        overlayLayers: [mapLayers.internationalBoundaries, mapLayers.placeLabels]
       },
       panelState: 'open',
       granuleSort: '-start_date',
@@ -96,7 +96,7 @@ const defaultAdminPreferencesMetricsResponse = [
         baseLayer: mapLayers.worldImagery,
         longitude: 0,
         projection: projectionCodes.geographic,
-        overlayLayers: [mapLayers.bordersRoads, mapLayers.placeLabels]
+        overlayLayers: [mapLayers.internationalBoundaries, mapLayers.placeLabels]
       },
       panelState: 'open',
       granuleSort: '-start_date',
@@ -261,7 +261,7 @@ describe('formatAdminPreferencesMetrics', () => {
           overlayLayers: [
             {
               count: '6',
-              value: 'bordersRoads',
+              value: 'internationalBoundaries',
               percentage: '75.0'
             },
             {
@@ -271,7 +271,7 @@ describe('formatAdminPreferencesMetrics', () => {
             },
             {
               count: '2',
-              value: 'not set (bordersRoads & placeLabels)',
+              value: 'not set (internationalBoundaries & placeLabels)',
               percentage: '25.0'
             }
           ],

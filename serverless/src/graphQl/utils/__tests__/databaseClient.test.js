@@ -534,7 +534,7 @@ describe('DatabaseClient', () => {
               latitude: 90,
               longitude: 135,
               overlayLayers: [
-                'bordersRoads',
+                'internationalBoundaries',
                 'coastlines'
               ],
               projection: 'epsg3413',
@@ -560,7 +560,7 @@ describe('DatabaseClient', () => {
               latitude: 90,
               longitude: 135,
               overlayLayers: [
-                'bordersRoads',
+                'internationalBoundaries',
                 'coastlines'
               ],
               projection: 'epsg3413',

@@ -273,7 +273,7 @@ describe('Admin Resolver', () => {
                   latitude: 90,
                   longitude: 135,
                   overlayLayers: [
-                    'bordersRoads',
+                    'internalBoundaries',
                     'coastlines'
                   ],
                   projection: 'epsg3413',
@@ -356,7 +356,7 @@ describe('Admin Resolver', () => {
             ],
             overlayLayers: [
               {
-                value: 'bordersRoads',
+                value: 'internalBoundaries',
                 percentage: '100',
                 count: '1'
               },

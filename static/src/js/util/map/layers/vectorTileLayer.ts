@@ -71,16 +71,23 @@ const vectorTileLayer = async ({
     zIndex
   })
 
-  await applyStyle(layer, style, {
-    resolutions: layer?.getSource()?.getTileGrid()?.getResolutions() || [],
-    transformRequest(tileUrl: string, resourceType: string) {
-      if (resourceType === 'Tile') {
-        return new Request(tileUrl.replace('/VectorTileServer', '/VectorTileServer/'))
-      }
+  try {
+    await applyStyle(layer, style, {
+      resolutions: layer?.getSource()?.getTileGrid()?.getResolutions() || [],
+      transformRequest(tileUrl: string, resourceType: string) {
+        if (resourceType === 'Tile') {
+          return new Request(tileUrl.replace('/VectorTileServer', '/VectorTileServer/'))
+        }
 
-      return new Request(tileUrl)
-    }
-  })
+        return new Request(tileUrl)
+      }
+    })
+  } catch (error) {
+    console.error('Error applying style to vector tile layer:', error)
+
+    // Return null if there was an error applying the style to prevent the unstyled layer from being added to the map
+    return null
+  }
 
   return layer
 }

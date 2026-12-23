@@ -26,7 +26,7 @@ const defaultZustandState = {
         latitude: 0,
         longitude: 0,
         overlayLayers: [
-          'bordersRoads',
+          'internationalBoundaries',
           'placeLabels'
         ],
         projection: 'epsg4326',
@@ -124,7 +124,7 @@ describe('PreferencesForm component', () => {
                       zoom: 3,
                       projection: 'epsg4326',
                       baseLayer: 'worldImagery',
-                      overlayLayers: ['bordersRoads', 'placeLabels'],
+                      overlayLayers: ['internationalBoundaries', 'placeLabels'],
                       rotation: 0
                     }
                   }
@@ -191,7 +191,7 @@ describe('PreferencesForm component', () => {
                     zoom: 3,
                     projection: 'epsg3413',
                     baseLayer: 'worldImagery',
-                    overlayLayers: ['bordersRoads', 'placeLabels'],
+                    overlayLayers: ['internationalBoundaries', 'placeLabels'],
                     rotation: 0
                   }
                 }
@@ -213,7 +213,7 @@ describe('PreferencesForm component', () => {
                       latitude: 45,
                       longitude: -95,
                       overlayLayers: [
-                        'bordersRoads',
+                        'internationalBoundaries',
                         'placeLabels'
                       ],
                       projection: 'epsg3413',
@@ -304,7 +304,7 @@ describe('PreferencesForm component', () => {
                       zoom: 3,
                       projection: 'epsg4326',
                       baseLayer: 'worldImagery',
-                      overlayLayers: ['bordersRoads', 'placeLabels'],
+                      overlayLayers: ['internationalBoundaries', 'placeLabels'],
                       rotation: 0
                     }
                   }

@@ -5,7 +5,9 @@ const mapLayers = {
   landWaterMap: 'landWaterMap',
 
   // Overlay layers
-  bordersRoads: 'bordersRoads',
+  internationalBoundaries: 'internationalBoundaries',
+  administrativeBoundaries: 'administrativeBoundaries',
+  roads: 'roads',
   coastlines: 'coastlines',
   placeLabels: 'placeLabels'
 }

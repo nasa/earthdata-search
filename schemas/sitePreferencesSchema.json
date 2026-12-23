@@ -139,11 +139,13 @@
         "overlayLayers": {
           "type": "array",
           "title": "Overlay Layers",
-          "default": ["bordersRoads", "placeLabels"],
+          "default": ["internationalBoundaries", "placeLabels"],
           "items": {
             "type": "string",
             "enum": [
-              "bordersRoads",
+              "internationalBoundaries",
+              "administrativeBoundaries",
+              "roads",
               "coastlines",
               "placeLabels"
             ]

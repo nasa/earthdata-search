@@ -31,7 +31,9 @@ vi.mock('../MapControls', async () => ({
 vi.mock('../../../util/map/layers/worldImagery', () => ({ default: () => null }))
 vi.mock('../../../util/map/layers/trueColor', () => ({ default: () => null }))
 vi.mock('../../../util/map/layers/landWaterMap', () => ({ default: async () => null }))
-vi.mock('../../../util/map/layers/bordersRoads', () => ({ default: () => null }))
+vi.mock('../../../util/map/layers/internationalBoundaries', () => ({ default: () => null }))
+vi.mock('../../../util/map/layers/administrativeBoundaries', () => ({ default: () => null }))
+vi.mock('../../../util/map/layers/roads', () => ({ default: () => null }))
 vi.mock('../../../util/map/layers/coastlines', () => ({ default: () => null }))
 vi.mock('../../../util/map/layers/placeLabels', () => ({ default: async () => null }))
 vi.mock('../../../util/map/drawGranuleOutlines', () => ({ default: vi.fn() }))
@@ -73,7 +75,9 @@ const getProps = (): React.ComponentProps<typeof Map> => ({
   onToggleTooManyPointsModal: vi.fn(),
   onUpdateShapefile: vi.fn(),
   overlays: {
-    bordersRoads: false,
+    internationalBoundaries: false,
+    administrativeBoundaries: false,
+    roads: false,
     coastlines: false,
     placeLabels: false
   },
