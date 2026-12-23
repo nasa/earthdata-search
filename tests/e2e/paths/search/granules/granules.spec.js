@@ -807,7 +807,7 @@ test.describe('Path /search/granules', () => {
         const request = route.request()
         const body = request.postData()
 
-        expect(body).toBe('echo_collection_id=C194001210-LPDAAC_ECS&page_num=1&page_size=20&two_d_coordinate_system[name]=MODIS Tile SIN&two_d_coordinate_system[coordinates]=0-0:0-0,15-15:15-15&sort_key=-start_date')
+        expect(body).toBe('echo_collection_id=C194001210-LPDAAC_ECS&options[attribute][or]=true&page_num=1&page_size=20&attribute[]=int,TileID,51000000&attribute[]=int,TileID,51015015&sort_key=-start_date')
 
         route.fulfill({
           body: JSON.stringify(gridCoordsGranulesBody),

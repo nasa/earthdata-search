@@ -28,6 +28,7 @@ describe('GranuleRequest#permittedCmrKeys', () => {
     const request = new GranuleRequest(null, 'prod')
 
     expect(request.permittedCmrKeys()).toEqual([
+      'attribute',
       'bounding_box',
       'browse_only',
       'circle',
@@ -60,6 +61,7 @@ describe('GranuleRequest#nonIndexedKeys', () => {
     const request = new GranuleRequest(null, 'prod')
 
     expect(request.nonIndexedKeys()).toEqual([
+      'attribute',
       'bounding_box',
       'circle',
       'concept_id',

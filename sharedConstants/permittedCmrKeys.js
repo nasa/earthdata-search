@@ -61,6 +61,7 @@ export const collectionRequestPermittedCmrKeys = [
 ]
 
 export const granuleRequestPermittedCmrKeys = [
+  'attribute',
   'bounding_box',
   'browse_only',
   'circle',
