@@ -286,37 +286,25 @@ const drawGranuleBackgroundsAndImagery = ({
                   // If the cache has the image, set the image to the tile
                   const tileData = imageryCache.get(tileCacheKey);
                   (tile as ImageTile).setImage(tileData)
-                } else {
-                  // If the cache does not have the image, load the image and add it to tile and the cache
-                  const image = new Image()
-                  image.crossOrigin = 'anonymous'
-                  image.src = src;
 
-                  // Set the image to the tile
-                  // If this is not set here, for some reason the basemap tiles aren't updating when zooming.
-                  (tile as ImageTile).setImage(image)
-
-                  image.onload = () => {
-                    // It is possible while the image is loading, it was saved to the cache by another granule
-                    // If that is the case, replace the image in the cache with the new image
-                    if (!imageryCache.containsKey(tileCacheKey)) {
-                      imageryCache.set(tileCacheKey, image)
-                    }
-
-                    // Set the image to the tile
-                    // Set the image here after the image is loaded to ensure the whole granule image
-                    // is drawn correctly
-                    (tile as ImageTile).setImage(image)
-                  }
-
-                  image.onerror = () => {
-                    // If the image errored it was most likely because that tile does not exist.
-                    // Cache the response so we don't try to load it again
-                    if (!imageryCache.containsKey(tileCacheKey)) {
-                      imageryCache.set(tileCacheKey, image)
-                    }
-                  }
+                  return
                 }
+
+                // If the cache does not have the image, load it with the tile's own image element.
+                // OpenLayers watches this element to know when the tile has loaded or failed. Don't call
+                // `setImage` before the image has loaded, it marks the tile as loaded right away. The
+                // map would then replace the lower resolution imagery with an empty tile, and wouldn't
+                // be drawn again when the image arrives.
+                const image = (tile as ImageTile).getImage() as HTMLImageElement
+
+                image.addEventListener('load', () => {
+                  // It is possible while the image was loading, it was saved to the cache by another granule
+                  if (!imageryCache.containsKey(tileCacheKey)) {
+                    imageryCache.set(tileCacheKey, image)
+                  }
+                })
+
+                image.src = src
               },
               url: `https://gibs-{a-c}.earthdata.nasa.gov/wmts/${projectionCode}/best/wmts.cgi?TIME=${gibsTime}`,
               wrapX: false
